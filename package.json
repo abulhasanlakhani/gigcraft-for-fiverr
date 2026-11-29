@@ -1,0 +1,70 @@
+{
+  "name": "gigcraft-for-fiverr",
+  "version": "0.1.0",
+  "description": "Unofficial cross-harness Agent Skills, plugin manifests, and thin companion MCP server built to pair with Fiverr's official MCP server across Claude, GitHub Copilot, Antigravity, and Codex.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Abul Hasan Lakhani <4011424+abulhasanlakhani@users.noreply.github.com>",
+  "homepage": "https://github.com/abulhasanlakhani/gigcraft-for-fiverr#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abulhasanlakhani/gigcraft-for-fiverr.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abulhasanlakhani/gigcraft-for-fiverr/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "agent-skills",
+    "fiverr",
+    "freelance",
+    "claude",
+    "copilot",
+    "antigravity",
+    "codex"
+  ],
+  "bin": {
+    "gigcraft-for-fiverr": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    ".agents",
+    ".claude-plugin",
+    "plugin.json",
+    "mcp_config.json",
+    ".mcp.json",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start": "node dist/cli.js serve",
+    "start:http": "node dist/cli.js serve --http",
+    "setup:dry-run": "node dist/cli.js setup --harness all --scope workspace --dry-run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

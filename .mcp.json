@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "fiverr": {
+      "type": "http",
+      "url": "https://mcp.fiverr.com/mcp"
+    },
+    "gigcraft-for-fiverr": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "gigcraft-for-fiverr", "serve"]
+    }
+  }
+}
