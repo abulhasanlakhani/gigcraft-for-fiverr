@@ -1,0 +1,26 @@
+name: Feature Request
+description: Propose a new tool, Agent Skill workflow, or harness integration.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use Case
+      description: What buyer, seller, or cross-harness workflow gap does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the skill, MCP tool, or CLI enhancement you'd like to see.
+    validations:
+      required: true
+  - type: checkboxes
+    id: tos
+    attributes:
+      label: Platform & Security Alignment
+      options:
+        - label: This feature remains strictly ToS-compliant (relies only on Fiverr's official MCP server or official APIs — no scraping or login automation).
+          required: true

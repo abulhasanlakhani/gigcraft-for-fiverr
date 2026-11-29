@@ -77,4 +77,25 @@ describe("cross-harness manifests & Agent Skills validation", () => {
       }
     }
   });
+
+  it("validates open-source repository governance and security files", async () => {
+    const requiredFiles = [
+      ".github/CODEOWNERS",
+      ".github/dependabot.yml",
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      ".github/ISSUE_TEMPLATE/config.yml",
+      ".github/ISSUE_TEMPLATE/bug_report.yml",
+      ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "CONTRIBUTING.md",
+      "SECURITY.md",
+      "CODE_OF_CONDUCT.md",
+      ".gitattributes",
+      ".editorconfig",
+    ];
+    for (const rel of requiredFiles) {
+      await expect(fs.access(path.join(ROOT, rel))).resolves.toBeUndefined();
+    }
+    const codeowners = await fs.readFile(path.join(ROOT, ".github/CODEOWNERS"), "utf8");
+    expect(codeowners).toContain("@abulhasanlakhani");
+  });
 });

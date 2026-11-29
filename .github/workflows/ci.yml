@@ -5,6 +5,13 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     strategy:
@@ -39,3 +46,15 @@ jobs:
 
       - name: Smoke-test setup CLI (--dry-run)
         run: npm run setup:dry-run
+
+  ci-gate:
+    name: CI Gate
+    needs: [verify]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify matrix succeeded
+        if: ${{ needs.verify.result != 'success' }}
+        run: exit 1
+      - name: All matrix checks passed
+        run: echo "All CI matrix checks passed."
