@@ -1,6 +1,7 @@
 {
   "name": "gigcraft-for-fiverr",
   "version": "0.1.0",
+  "mcpName": "io.github.abulhasanlakhani/gigcraft-for-fiverr",
   "description": "Unofficial cross-harness Agent Skills, plugin manifests, and thin companion MCP server built to pair with Fiverr's official MCP server across Claude, GitHub Copilot, Antigravity, and Codex.",
   "type": "module",
   "license": "MIT",
@@ -39,11 +40,13 @@
     "dist",
     ".agents",
     ".claude-plugin",
+    "rules",
     "plugin.json",
     "mcp_config.json",
     ".mcp.json",
     "server.json",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "engines": {
@@ -56,7 +59,8 @@
     "test:watch": "vitest",
     "start": "node dist/cli.js serve",
     "start:http": "node dist/cli.js serve --http",
-    "setup:dry-run": "node dist/cli.js setup --harness all --scope workspace --dry-run"
+    "setup:dry-run": "node dist/cli.js setup --harness all --scope workspace --dry-run",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",

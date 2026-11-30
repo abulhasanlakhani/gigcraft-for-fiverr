@@ -37,11 +37,23 @@ describe("cross-harness manifests & Agent Skills validation", () => {
     expect(claudePlugin.skills).toBe("./.agents/skills");
     expect(claudePlugin.mcpServers).toBe("./.mcp.json");
 
+    const pkgJson = await readJson<{
+      name: string;
+      version: string;
+      mcpName: string;
+    }>("package.json");
     const serverJson = await readJson<{
       name: string;
-      packages: Array<{ identifier: string }>;
+      title: string;
+      version: string;
+      packages: Array<{ identifier: string; registryBaseUrl: string; version: string }>;
     }>("server.json");
-    expect(serverJson.packages[0]?.identifier).toBe("gigcraft-for-fiverr");
+    expect(pkgJson.mcpName).toBe(serverJson.name);
+    expect(serverJson.title).toBeTruthy();
+    expect(serverJson.version).toBe(pkgJson.version);
+    expect(serverJson.packages[0]?.identifier).toBe(pkgJson.name);
+    expect(serverJson.packages[0]?.version).toBe(pkgJson.version);
+    expect(serverJson.packages[0]?.registryBaseUrl).toBe("https://registry.npmjs.org");
 
     const rules = await fs.readFile(path.join(ROOT, "rules", "AGENTS.md"), "utf8");
     expect(rules).toContain("https://mcp.fiverr.com/mcp");
