@@ -25,7 +25,7 @@ import type { StorageAdapter } from "../storage/adapter.js";
 import { JsonStorageAdapter } from "../storage/json-store.js";
 
 export const SERVER_NAME = "gigcraft-for-fiverr";
-export const SERVER_VERSION = "0.1.0";
+export const SERVER_VERSION = "0.2.0";
 
 export interface CompanionServerDependencies {
   storage?: StorageAdapter;
@@ -118,47 +118,110 @@ export function createCompanionMcpServer(
     {
       title: "Manage Local Buyer Shortlists",
       description:
-        "Persist, update, list, or remove shortlisted Fiverr candidates in local storage across sessions. " +
-        "Supports actions: list_projects, list, upsert, remove.",
+        "Persist, update, list, or remove shortlisted Fiverr freelancer candidates in local JSON storage across sessions. " +
+        "Use after vetting/scoring candidates with Fiverr MCP and score_candidates. " +
+        "Action requirements: 'list_projects' takes no extra fields; 'list' requires projectId (optional statusFilter); " +
+        "'upsert' requires projectId and entry (creates or updates by username, sanitizes untrusted text, rejects non-Fiverr URLs); " +
+        "'remove' requires projectId and username (permanently removes that candidate from the project shortlist).",
       inputSchema: {
-        action: z.enum(["list_projects", "list", "upsert", "remove"]),
+        action: z
+          .enum(["list_projects", "list", "upsert", "remove"])
+          .describe(
+            "Operation to perform: 'list_projects' (all saved project IDs), 'list' (candidates in a project), 'upsert' (add or update a candidate), or 'remove' (delete a candidate from a project)",
+          ),
         projectId: z
           .string()
           .min(1)
           .max(80)
           .optional()
-          .describe("Project slug/identifier (required for list, upsert, remove)"),
+          .describe(
+            "Project slug/identifier (e.g. 'nextjs-landing-redesign'). Required for 'list', 'upsert', and 'remove'.",
+          ),
         statusFilter: ShortlistStatusSchema.optional().describe(
-          "Optional status filter when action is 'list'",
+          "Optional workflow status filter ('shortlisted', 'contacted', 'hired', or 'rejected') used only when action is 'list'.",
         ),
         entry: z
           .object({
-            username: z.string().min(1).max(64),
-            displayName: z.string().max(120).optional(),
-            url: z.string().url().optional(),
-            status: ShortlistStatusSchema.default("shortlisted"),
-            score: z.number().min(0).max(100).nullable().optional(),
-            quotedPriceUsd: z.number().min(0).nullable().optional(),
-            deliveryDays: z.number().int().min(1).nullable().optional(),
-            sellerLevel: SellerLevelSchema.nullable().optional(),
-            ratingScore: z.number().min(0).max(5).nullable().optional(),
-            reviewCount: z.number().int().min(0).nullable().optional(),
-            notes: z.string().max(1000).optional(),
-            tags: z.array(z.string().max(40)).optional(),
+            username: z
+              .string()
+              .min(1)
+              .max(64)
+              .describe("Seller's exact Fiverr username (used as the upsert key within projectId)"),
+            displayName: z
+              .string()
+              .max(120)
+              .optional()
+              .describe("Optional seller display name (sanitized before storage)"),
+            url: z
+              .string()
+              .url()
+              .optional()
+              .describe("Verified https://*.fiverr.com profile or gig URL"),
+            status: ShortlistStatusSchema.default("shortlisted").describe(
+              "Hiring pipeline status: 'shortlisted' (default), 'contacted', 'hired', or 'rejected'",
+            ),
+            score: z
+              .number()
+              .min(0)
+              .max(100)
+              .nullable()
+              .optional()
+              .describe("Optional 0–100 score returned by score_candidates"),
+            quotedPriceUsd: z
+              .number()
+              .min(0)
+              .nullable()
+              .optional()
+              .describe("Quoted or gig package price in USD"),
+            deliveryDays: z
+              .number()
+              .int()
+              .min(1)
+              .nullable()
+              .optional()
+              .describe("Expected delivery time in days"),
+            sellerLevel: SellerLevelSchema.nullable()
+              .optional()
+              .describe(
+                "Seller tier: 'new_seller', 'level_one_seller', 'level_two_seller', 'top_rated_seller', or 'pro'",
+              ),
+            ratingScore: z
+              .number()
+              .min(0)
+              .max(5)
+              .nullable()
+              .optional()
+              .describe("Aggregate seller rating on a 0–5 scale"),
+            reviewCount: z
+              .number()
+              .int()
+              .min(0)
+              .nullable()
+              .optional()
+              .describe("Total buyer review count from get_seller_reviews_summary"),
+            notes: z
+              .string()
+              .max(1000)
+              .optional()
+              .describe("Buyer vetting notes (sanitized against prompt injection)"),
+            tags: z
+              .array(z.string().max(40))
+              .optional()
+              .describe("Short labels for grouping or filtering (e.g. ['nextjs', 'stripe'])"),
           })
           .optional()
-          .describe("Candidate entry payload (required for upsert)"),
+          .describe("Candidate payload to save or update. Required when action is 'upsert'."),
         username: z
           .string()
           .min(1)
           .max(64)
           .optional()
-          .describe("Seller username (required for remove)"),
+          .describe("Seller's Fiverr username to delete. Required when action is 'remove'."),
       },
       annotations: {
         title: "Manage Buyer Shortlist",
         readOnlyHint: false,
-        destructiveHint: false,
+        destructiveHint: true,
         idempotentHint: false,
         openWorldHint: false,
       },
@@ -279,24 +342,94 @@ export function createCompanionMcpServer(
     {
       title: "Record Seller AI-Discoverability Audit Snapshot",
       description:
-        "Save a point-in-time snapshot of a Fiverr seller's AI-search visibility, rank position, " +
-        "tier prices, and competing sellers for a given buyer search query.",
+        "Append a timestamped snapshot of a Fiverr seller's AI-search visibility, top-5 rank position, " +
+        "tier prices, and top competing sellers for a specific buyer search query into local JSON storage. " +
+        "Use after probing Fiverr MCP's find_freelancers and list_seller_gigs so diff_audit_snapshots can track progress over time.",
       inputSchema: {
-        sellerUsername: z.string().min(1).max(64),
-        query: z.string().min(1).max(300),
-        appearedInTopResults: z.boolean(),
-        rankPosition: z.number().int().min(1).max(50).nullable(),
-        totalReturnedSellers: z.number().int().min(0),
-        sellerRating: z.number().min(0).max(5).nullable().optional(),
-        sellerReviewCount: z.number().int().min(0).nullable().optional(),
-        sellerBasicPriceUsd: z.number().min(0).nullable().optional(),
-        sellerStandardPriceUsd: z.number().min(0).nullable().optional(),
-        sellerPremiumPriceUsd: z.number().min(0).nullable().optional(),
-        competitorUsernames: z.array(z.string().min(1).max(64)).default([]),
-        competitorMedianBasicUsd: z.number().min(0).nullable().optional(),
-        competitorMedianStandardUsd: z.number().min(0).nullable().optional(),
-        competitorMedianPremiumUsd: z.number().min(0).nullable().optional(),
-        notes: z.string().max(1000).optional(),
+        sellerUsername: z
+          .string()
+          .min(1)
+          .max(64)
+          .describe("Audited Fiverr seller's exact username"),
+        query: z
+          .string()
+          .min(1)
+          .max(300)
+          .describe("Exact buyer search brief/query passed to find_freelancers"),
+        appearedInTopResults: z
+          .boolean()
+          .describe("Whether the audited seller appeared in the returned find_freelancers results"),
+        rankPosition: z
+          .number()
+          .int()
+          .min(1)
+          .max(50)
+          .nullable()
+          .describe("1-based rank position if appearedInTopResults is true; null if absent"),
+        totalReturnedSellers: z
+          .number()
+          .int()
+          .min(0)
+          .describe("Total number of sellers returned by find_freelancers (typically up to 5)"),
+        sellerRating: z
+          .number()
+          .min(0)
+          .max(5)
+          .nullable()
+          .optional()
+          .describe("Audited seller's aggregate rating score (0–5)"),
+        sellerReviewCount: z
+          .number()
+          .int()
+          .min(0)
+          .nullable()
+          .optional()
+          .describe("Audited seller's total review count at capture time"),
+        sellerBasicPriceUsd: z
+          .number()
+          .min(0)
+          .nullable()
+          .optional()
+          .describe("Audited seller's Basic tier price in USD"),
+        sellerStandardPriceUsd: z
+          .number()
+          .min(0)
+          .nullable()
+          .optional()
+          .describe("Audited seller's Standard tier price in USD"),
+        sellerPremiumPriceUsd: z
+          .number()
+          .min(0)
+          .nullable()
+          .optional()
+          .describe("Audited seller's Premium tier price in USD"),
+        competitorUsernames: z
+          .array(z.string().min(1).max(64))
+          .default([])
+          .describe("Usernames of competing sellers returned in the same find_freelancers probe"),
+        competitorMedianBasicUsd: z
+          .number()
+          .min(0)
+          .nullable()
+          .optional()
+          .describe("Competitor median Basic tier price in USD from analyze_pricing_benchmarks"),
+        competitorMedianStandardUsd: z
+          .number()
+          .min(0)
+          .nullable()
+          .optional()
+          .describe("Competitor median Standard tier price in USD from analyze_pricing_benchmarks"),
+        competitorMedianPremiumUsd: z
+          .number()
+          .min(0)
+          .nullable()
+          .optional()
+          .describe("Competitor median Premium tier price in USD from analyze_pricing_benchmarks"),
+        notes: z
+          .string()
+          .max(1000)
+          .optional()
+          .describe("Optional notes about gig edits or filter settings used for this audit"),
       },
       annotations: {
         title: "Record Seller Audit Snapshot",
@@ -352,13 +485,36 @@ export function createCompanionMcpServer(
     {
       title: "Diff Seller AI-Discoverability Snapshots",
       description:
-        "Compare two saved seller audit snapshots (by explicit IDs, or automatically comparing the two most recent snapshots " +
-        "for a sellerUsername + optional query) to measure visibility, rank, review, pricing, and competitor changes.",
+        "Compare two saved seller audit snapshots to measure visibility changes, rank movement (positive = improved), " +
+        "review growth, tier price deltas, and competitor turnover. Provide either both explicit snapshot IDs " +
+        "(baselineSnapshotId + currentSnapshotId) OR sellerUsername (plus optional query) to diff the two most recent snapshots.",
       inputSchema: {
-        baselineSnapshotId: z.string().min(1).max(80).optional(),
-        currentSnapshotId: z.string().min(1).max(80).optional(),
-        sellerUsername: z.string().min(1).max(64).optional(),
-        query: z.string().min(1).max(300).optional(),
+        baselineSnapshotId: z
+          .string()
+          .min(1)
+          .max(80)
+          .optional()
+          .describe("Earlier snapshot ID (returned by record_audit_snapshot) to use as baseline"),
+        currentSnapshotId: z
+          .string()
+          .min(1)
+          .max(80)
+          .optional()
+          .describe("Newer snapshot ID to compare against baselineSnapshotId"),
+        sellerUsername: z
+          .string()
+          .min(1)
+          .max(64)
+          .optional()
+          .describe(
+            "Seller username for auto-selecting the two most recent snapshots when explicit IDs are omitted",
+          ),
+        query: z
+          .string()
+          .min(1)
+          .max(300)
+          .optional()
+          .describe("Optional exact query filter when auto-selecting snapshots by sellerUsername"),
       },
       annotations: {
         title: "Diff Audit Snapshots",
@@ -410,30 +566,40 @@ export function createCompanionMcpServer(
     {
       title: "Export Shortlist or Audit Report (Markdown / CSV)",
       description:
-        "Render a clean, formula-safe CSV or GitHub-flavored Markdown report for a buyer shortlist or seller audit history. " +
-        "Returns the formatted report directly as tool output without writing arbitrary files to the workspace.",
+        "Render a clean, spreadsheet-formula-safe CSV or GitHub-flavored Markdown report for either a saved buyer shortlist " +
+        "('shortlist', requires projectId) or seller AI-discoverability audit history ('audit_snapshots', optional sellerUsername/query filters). " +
+        "Read-only: returns formatted text directly as tool output without writing files to disk.",
       inputSchema: {
-        reportType: z.enum(["shortlist", "audit_snapshots"]),
-        format: z.enum(["markdown", "csv"]).default("markdown"),
+        reportType: z
+          .enum(["shortlist", "audit_snapshots"])
+          .describe(
+            "Dataset to export: 'shortlist' (buyer candidate comparison matrix) or 'audit_snapshots' (seller audit history table)",
+          ),
+        format: z
+          .enum(["markdown", "csv"])
+          .default("markdown")
+          .describe("Output format: 'markdown' (GitHub-flavored table, default) or 'csv' (formula-safe RFC-4180 CSV)"),
         projectId: z
           .string()
           .min(1)
           .max(80)
           .optional()
-          .describe("Required when reportType is 'shortlist'"),
-        statusFilter: ShortlistStatusSchema.optional(),
+          .describe("Project slug/identifier. Required when reportType is 'shortlist'."),
+        statusFilter: ShortlistStatusSchema.optional().describe(
+          "Optional shortlist status filter ('shortlisted', 'contacted', 'hired', 'rejected') when reportType is 'shortlist'",
+        ),
         sellerUsername: z
           .string()
           .min(1)
           .max(64)
           .optional()
-          .describe("Optional filter when reportType is 'audit_snapshots'"),
+          .describe("Optional seller username filter when reportType is 'audit_snapshots'"),
         query: z
           .string()
           .min(1)
           .max(300)
           .optional()
-          .describe("Optional query filter when reportType is 'audit_snapshots'"),
+          .describe("Optional exact search query filter when reportType is 'audit_snapshots'"),
       },
       annotations: {
         title: "Export Report",

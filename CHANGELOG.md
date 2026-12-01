@@ -4,6 +4,16 @@ All notable changes to **gigcraft-for-fiverr** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-02
+
+### Added
+- **One-Command Setup (`--with-skills`):** `npx -y gigcraft-for-fiverr setup --harness <claude|copilot|antigravity|codex|all> --with-skills` now installs both MCP server configs and all 3 bundled Agent Skills in one step (with `--dry-run` preview).
+- **Container & Registry Integrations:** Added `glama.json`, multi-stage non-root `node:22-alpine` `Dockerfile` + `.dockerignore`, `smithery.yaml`, and automated GitHub OIDC publishing workflows for both the Official MCP Registry (`publish-mcp-registry.yml`) and npm with SLSA provenance (`release.yml`).
+- **Gold-Standard OSS Tooling & Docs:** Added Biome linter/formatter (`biome.json`), CodeQL static security scanning (`codeql.yml`), `npm audit --audit-level=high` CI gating, `SUPPORT.md`, `.nvmrc`, `docs/examples.md`, and upgraded `README.md` with live badges (CI, npm, Official MCP Registry, Glama score) and copy-paste configs.
+
+### Improved
+- **MCP Tool Schema Clarity (TDQS):** Added explicit parameter-level `.describe(...)` documentation and clearer action/side-effect guidance across `manage_shortlist`, `record_audit_snapshot`, `diff_audit_snapshots`, and `export_report`.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added

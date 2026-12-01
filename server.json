@@ -3,7 +3,7 @@
   "name": "io.github.abulhasanlakhani/gigcraft-for-fiverr",
   "title": "GigCraft for Fiverr",
   "description": "Unofficial Fiverr companion MCP: candidate scoring, shortlists, pricing benchmarks & audit diffs.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "repository": {
     "url": "https://github.com/abulhasanlakhani/gigcraft-for-fiverr",
     "source": "github"
@@ -13,7 +13,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "gigcraft-for-fiverr",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "transport": {
         "type": "stdio"
       },
