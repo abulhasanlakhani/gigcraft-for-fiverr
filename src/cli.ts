@@ -20,7 +20,7 @@ Not affiliated with or endorsed by Fiverr International Ltd.
 
 USAGE:
   gigcraft-for-fiverr serve [--http] [--port <port>] [--host <host>]
-  gigcraft-for-fiverr setup --harness <claude|copilot|antigravity|codex|all> [--scope global|workspace] [--dry-run]
+  gigcraft-for-fiverr setup --harness <claude|copilot|antigravity|codex|all> [--scope global|workspace] [--with-skills] [--dry-run]
   gigcraft-for-fiverr --help | --version
 
 COMMANDS:
@@ -28,6 +28,7 @@ COMMANDS:
             Pass --http to run stateless Streamable HTTP on http://127.0.0.1:3845/mcp.
   setup     Wire both Fiverr's official MCP (https://mcp.fiverr.com/mcp) and this
             companion MCP into one or all supported agent harnesses.
+            Pass --with-skills to also install all 3 bundled Agent Skills.
 
 ENVIRONMENT:
   GIGCRAFT_DATA_DIR   Override local storage directory (default: ${resolveDataDir()})
@@ -80,10 +81,12 @@ async function main(): Promise<void> {
     }
 
     const dryRun = argv.includes("--dry-run");
+    const withSkills = argv.includes("--with-skills");
     const result = await runHarnessSetup({
       harness: rawHarness as HarnessTarget,
       scope: rawScope,
       dryRun,
+      withSkills,
     });
 
     console.log(
@@ -101,6 +104,19 @@ async function main(): Promise<void> {
       if (dryRun) {
         console.log("--- Generated Config ---");
         console.log(plan.content.trimEnd());
+      }
+    }
+
+    if (result.skillPlans.length > 0) {
+      console.log(
+        dryRun
+          ? "\n[DRY RUN] Previewing bundled Agent Skills install:"
+          : "\nInstalled bundled Agent Skills:",
+      );
+      for (const sp of result.skillPlans) {
+        console.log(
+          `- ${sp.targetDir} (${sp.action}) [${sp.harnesses.join(", ")}]: ${sp.skills.join(", ")}`,
+        );
       }
     }
     return;
