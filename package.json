@@ -9,7 +9,7 @@
   "homepage": "https://github.com/abulhasanlakhani/gigcraft-for-fiverr#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/abulhasanlakhani/gigcraft-for-fiverr.git"
+    "url": "git+https://github.com/abulhasanlakhani/gigcraft-for-fiverr.git"
   },
   "bugs": {
     "url": "https://github.com/abulhasanlakhani/gigcraft-for-fiverr/issues"
@@ -26,7 +26,7 @@
     "codex"
   ],
   "bin": {
-    "gigcraft-for-fiverr": "./dist/cli.js"
+    "gigcraft-for-fiverr": "dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
