@@ -3,6 +3,7 @@
 [![CI](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/actions/workflows/ci.yml/badge.svg)](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/gigcraft-for-fiverr.svg)](https://www.npmjs.com/package/gigcraft-for-fiverr)
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-active-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=gigcraft-for-fiverr)
+[![Glama MCP server](https://glama.ai/mcp/servers/abulhasanlakhani/gigcraft-for-fiverr/badges/score.svg)](https://glama.ai/mcp/servers/abulhasanlakhani/gigcraft-for-fiverr)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](./package.json)
 
