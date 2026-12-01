@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.abulhasanlakhani/gigcraft-for-fiverr",
   "title": "GigCraft for Fiverr",
-  "description": "Unofficial companion MCP server paired with Fiverr's official MCP server for deterministic candidate scoring, local buyer shortlists, competitor pricing benchmarks, seller AI-discoverability snapshots, and Markdown/CSV exports.",
+  "description": "Unofficial Fiverr companion MCP: candidate scoring, shortlists, pricing benchmarks & audit diffs.",
   "version": "0.1.0",
   "repository": {
     "url": "https://github.com/abulhasanlakhani/gigcraft-for-fiverr",
