@@ -35,6 +35,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Lint (Biome)
+        run: npm run lint
+
+      - name: Security audit (high/critical)
+        run: npm audit --audit-level=high
+
       - name: Typecheck
         run: npm run typecheck
 
@@ -44,7 +50,7 @@ jobs:
       - name: Build TypeScript output
         run: npm run build
 
-      - name: Smoke-test setup CLI (--dry-run)
+      - name: Smoke-test setup CLI (--with-skills --dry-run)
         run: npm run setup:dry-run
 
   ci-gate:

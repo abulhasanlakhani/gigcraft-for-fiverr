@@ -55,18 +55,22 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit",
+    "lint": "biome lint src tests",
+    "format": "biome format --write src tests",
+    "format:check": "biome format src tests",
     "test": "vitest run",
     "test:watch": "vitest",
     "start": "node dist/cli.js serve",
     "start:http": "node dist/cli.js serve --http",
-    "setup:dry-run": "node dist/cli.js setup --harness all --scope workspace --dry-run",
-    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+    "setup:dry-run": "node dist/cli.js setup --harness all --scope workspace --with-skills --dry-run",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm run build && npm test"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
     "@types/node": "^26.6.11",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

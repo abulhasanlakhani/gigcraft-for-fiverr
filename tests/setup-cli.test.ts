@@ -99,4 +99,56 @@ describe("setup/harness-setup", () => {
       expect(plan.action).toBe("unchanged");
     }
   });
+
+  it("supports --with-skills in dry-run and installs all 3 bundled skills cleanly", async () => {
+    const homeDir = await makeTempDir();
+    const workspaceDir = await makeTempDir();
+
+    const dry = await runHarnessSetup({
+      harness: "all",
+      scope: "global",
+      dryRun: true,
+      withSkills: true,
+      homeDir,
+      workspaceDir,
+      env: {},
+    });
+
+    expect(dry.skillPlans).toHaveLength(2); // ~/.claude/skills + ~/.agents/skills
+    for (const sp of dry.skillPlans) {
+      expect(sp.action).toBe("install");
+      expect(sp.skills).toEqual([
+        "gigcraft-brief-builder",
+        "gigcraft-seller-audit",
+        "gigcraft-talent-sourcing",
+      ]);
+      await expect(fs.access(sp.targetDir)).rejects.toThrow();
+    }
+
+    const applied = await runHarnessSetup({
+      harness: "all",
+      scope: "global",
+      dryRun: false,
+      withSkills: true,
+      homeDir,
+      workspaceDir,
+      env: {},
+    });
+    expect(applied.skillPlans).toHaveLength(2);
+    for (const sp of applied.skillPlans) {
+      await expect(
+        fs.access(path.join(sp.targetDir, "gigcraft-talent-sourcing", "SKILL.md")),
+      ).resolves.toBeUndefined();
+      await expect(
+        fs.access(
+          path.join(
+            sp.targetDir,
+            "gigcraft-talent-sourcing",
+            "references",
+            "scoring-rubric.md",
+          ),
+        ),
+      ).resolves.toBeUndefined();
+    }
+  });
 });

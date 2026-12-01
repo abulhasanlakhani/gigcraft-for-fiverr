@@ -1,5 +1,11 @@
 # gigcraft-for-fiverr
 
+[![CI](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/actions/workflows/ci.yml/badge.svg)](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/gigcraft-for-fiverr.svg)](https://www.npmjs.com/package/gigcraft-for-fiverr)
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-active-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=gigcraft-for-fiverr)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](./package.json)
+
 > **Disclaimer:** `gigcraft-for-fiverr` is an **unofficial, independent** open-source toolkit. It is **not affiliated with, endorsed by, or sponsored by Fiverr International Ltd.** It operates strictly alongside Fiverr's official public remote MCP server (`https://mcp.fiverr.com/mcp`) with zero web scraping and zero unauthorized automation.
 
 Cross-harness **Agent Skills (`SKILL.md`)**, **native plugin manifests**, and a **thin local Companion MCP Server** built to work seamlessly across **Claude (Desktop & Code)**, **GitHub Copilot (VS Code & CLI)**, **Antigravity**, **OpenAI Codex CLI**, and **Cursor**.
@@ -21,7 +27,7 @@ Fiverr operates an official remote MCP server at `https://mcp.fiverr.com/mcp` ex
 ## Architecture
 
 ```text
-User Prompt (Claude / Copilot / Antigravity / Codex)
+User Prompt (Claude / Copilot / Antigravity / Codex / Cursor)
         │
         ├──► Agent Skills (.agents/skills/gigcraft-*)
         │      • gigcraft-talent-sourcing  (Buyer sourcing & vetting)
@@ -43,38 +49,102 @@ User Prompt (Claude / Copilot / Antigravity / Codex)
 
 ## Quick Start
 
-### 1. Preview & Configure MCP Servers Across Harnesses
+### Option A: One-Command Setup (MCP Servers + All 3 Agent Skills)
 
-Use the built-in setup CLI to wire **both** Fiverr's official MCP server and `gigcraft-for-fiverr`:
+Preview or apply both Fiverr's official MCP server, `gigcraft-for-fiverr`, and all 3 bundled Agent Skills in a single command:
 
 ```bash
-# Preview changes without modifying any files
-npx gigcraft-for-fiverr setup --harness all --dry-run
+# Preview changes without touching any files
+npx -y gigcraft-for-fiverr setup --harness all --with-skills --dry-run
 
-# Apply for a specific harness (claude | copilot | antigravity | codex | all)
-npx gigcraft-for-fiverr setup --harness antigravity --scope global
-npx gigcraft-for-fiverr setup --harness copilot --scope workspace
-npx gigcraft-for-fiverr setup --harness codex --scope global
-npx gigcraft-for-fiverr setup --harness claude --scope workspace
+# Apply for your preferred harness (claude | copilot | antigravity | codex | all)
+npx -y gigcraft-for-fiverr setup --harness antigravity --scope global --with-skills
+npx -y gigcraft-for-fiverr setup --harness copilot --scope workspace --with-skills
+npx -y gigcraft-for-fiverr setup --harness claude --scope workspace --with-skills
+npx -y gigcraft-for-fiverr setup --harness codex --scope global --with-skills
 ```
 
-### 2. Install Agent Skills Across Harnesses
-
-The 3 skills live under `.agents/skills/` (the universal open [Agent Skills](https://agentskills.io) standard):
+### Option B: Install Agent Skills Only via `skills.sh`
 
 ```bash
-# Install into Claude, Copilot, Antigravity, Codex, and Cursor via skills.sh
 npx skills add abulhasanlakhani/gigcraft-for-fiverr
 ```
 
-### 3. Harness-Specific Reference
+---
 
-| Harness | MCP Config File | Native Manifest Included |
-| :--- | :--- | :--- |
-| **Antigravity** | `~/.gemini/config/mcp_config.json` | `plugin.json`, `mcp_config.json`, `rules/AGENTS.md`, `.agents/skills/` |
-| **Claude Code / Desktop** | `.mcp.json` or `~/.claude.json` (or `claude mcp add --transport http fiverr https://mcp.fiverr.com/mcp`) | `.claude-plugin/plugin.json`, `.mcp.json`, `.agents/skills/` |
-| **GitHub Copilot (VS Code & CLI)** | `~/.copilot/mcp-config.json` or workspace `.mcp.json` | `.mcp.json`, `.agents/skills/` |
-| **OpenAI Codex CLI** | `~/.codex/config.toml` or `.codex/config.toml` | Managed TOML block via `setup --harness codex`, `.agents/skills/` |
+## Manual MCP Client Configuration
+
+### Claude Code / GitHub Copilot / Cursor (`.mcp.json` or `~/.copilot/mcp-config.json`)
+
+```json
+{
+  "mcpServers": {
+    "fiverr": {
+      "type": "http",
+      "url": "https://mcp.fiverr.com/mcp"
+    },
+    "gigcraft-for-fiverr": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "gigcraft-for-fiverr", "serve"]
+    }
+  }
+}
+```
+
+### Antigravity (`~/.gemini/config/mcp_config.json`)
+
+```json
+{
+  "mcpServers": {
+    "fiverr": {
+      "url": "https://mcp.fiverr.com/mcp"
+    },
+    "gigcraft-for-fiverr": {
+      "command": "npx",
+      "args": ["-y", "gigcraft-for-fiverr", "serve"]
+    }
+  }
+}
+```
+
+### OpenAI Codex CLI (`~/.codex/config.toml`)
+
+```toml
+[mcp_servers.fiverr]
+url = "https://mcp.fiverr.com/mcp"
+
+[mcp_servers."gigcraft-for-fiverr"]
+command = "npx"
+args = ["-y", "gigcraft-for-fiverr", "serve"]
+```
+
+---
+
+## Example Outputs
+
+### Buyer Track — Deterministic Candidate Shortlist Export
+
+| Seller | Status | Score | Price (USD) | Delivery | Level | Rating (Reviews) | Notes | Link |
+| :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- | :--- |
+| Alpha Dev (@dev_alpha) | shortlisted | 94.2 | $380 | 5d | top_rated_seller | 4.95 (140) | Strong Next.js + Stripe reviews | [Profile](https://www.fiverr.com/dev_alpha) |
+| Beta Studio (@dev_beta) | contacted | 86.5 | $450 | 4d | level_two_seller | 4.90 (62) | Fast response (<1h) | [Profile](https://www.fiverr.com/dev_beta) |
+
+### Seller Track — AI-Discoverability Snapshot Diff
+
+```json
+{
+  "sellerUsername": "my_agency",
+  "query": "Next.js performance optimization",
+  "visibilityChange": "maintained_visible",
+  "rankDelta": 2,
+  "reviewCountDelta": 8,
+  "priceDeltasUsd": { "basic": 30, "standard": 0, "premium": 50 },
+  "summary": "Improved rank by +2 (#4 -> #2); reviews +8"
+}
+```
+
+See [docs/examples.md](./docs/examples.md) for full copy-paste prompts across all 3 skills.
 
 ---
 
@@ -93,10 +163,10 @@ npx skills add abulhasanlakhani/gigcraft-for-fiverr
 
 ## Optional Streamable HTTP Mode
 
-By default, `gigcraft-for-fiverr serve` runs over `stdio`. You can also run it locally over stateless Streamable HTTP (bound to `127.0.0.1` by default):
+By default, `gigcraft-for-fiverr serve` runs over `stdio`. You can also run it locally over stateless Streamable HTTP (bound strictly to `127.0.0.1` by default):
 
 ```bash
-npx gigcraft-for-fiverr serve --http --port 3845
+npx -y gigcraft-for-fiverr serve --http --port 3845
 # MCP endpoint:  POST http://127.0.0.1:3845/mcp
 # Health check:  GET  http://127.0.0.1:3845/health
 ```
@@ -111,10 +181,13 @@ npx gigcraft-for-fiverr serve --http --port 3845
 
 ---
 
-## Development
+## Development & Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md), [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), and [CHANGELOG.md](./CHANGELOG.md).
 
 ```bash
 npm install
+npm run lint
 npm run typecheck
 npm test
 npm run build

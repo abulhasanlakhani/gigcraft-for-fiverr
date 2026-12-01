@@ -31,6 +31,7 @@ const INJECTION_PATTERNS: ReadonlyArray<{ label: string; pattern: RegExp }> = [
 
 // Strip ASCII control characters (except \n and \t) and Unicode bidi/zero-width spoofers
 const CONTROL_AND_BIDI_REGEX =
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: intentionally strips control characters from untrusted marketplace text
   /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g;
 
 /**

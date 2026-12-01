@@ -18,10 +18,19 @@ export interface HarnessConfigPlan {
   warning?: string;
 }
 
+export interface SkillInstallPlan {
+  targetDir: string;
+  harnesses: SupportedHarness[];
+  skills: string[];
+  action: "install" | "skipped_same_dir";
+}
+
 export interface SetupOptions {
   harness: HarnessTarget;
   scope: "global" | "workspace";
   dryRun: boolean;
+  withSkills?: boolean;
+  bundledSkillsDir?: string;
   workspaceDir?: string;
   homeDir?: string;
   env?: NodeJS.ProcessEnv;
@@ -32,6 +41,7 @@ export interface SetupOptions {
 export interface SetupResult {
   dryRun: boolean;
   plans: HarnessConfigPlan[];
+  skillPlans: SkillInstallPlan[];
 }
 
 function getCompanionServerSpec(options: SetupOptions): {
@@ -206,6 +216,34 @@ async function readFileIfExists(
   }
 }
 
+function resolveDefaultBundledSkillsDir(): string {
+  return path.resolve(import.meta.dirname, "..", "..", ".agents", "skills");
+}
+
+function resolveTargetSkillsDir(
+  harness: SupportedHarness,
+  scope: "global" | "workspace",
+  workspaceDir: string,
+  homeDir: string,
+): string {
+  if (harness === "claude") {
+    return scope === "workspace"
+      ? path.join(workspaceDir, ".claude", "skills")
+      : path.join(homeDir, ".claude", "skills");
+  }
+  return scope === "workspace"
+    ? path.join(workspaceDir, ".agents", "skills")
+    : path.join(homeDir, ".agents", "skills");
+}
+
+async function listBundledSkills(bundledSkillsDir: string): Promise<string[]> {
+  const entries = await fs.readdir(bundledSkillsDir, { withFileTypes: true });
+  return entries
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort((a, b) => a.localeCompare(b));
+}
+
 export async function runHarnessSetup(options: SetupOptions): Promise<SetupResult> {
   const harnesses: SupportedHarness[] =
     options.harness === "all"
@@ -254,8 +292,60 @@ export async function runHarnessSetup(options: SetupOptions): Promise<SetupResul
     });
   }
 
+  const skillPlans: SkillInstallPlan[] = [];
+  if (options.withSkills) {
+    const bundledDir = path.resolve(
+      options.bundledSkillsDir ?? resolveDefaultBundledSkillsDir(),
+    );
+    const skillNames = await listBundledSkills(bundledDir);
+    const byTarget = new Map<string, SupportedHarness[]>();
+
+    for (const harness of harnesses) {
+      const targetDir = path.resolve(
+        resolveTargetSkillsDir(harness, options.scope, workspaceDir, homeDir),
+      );
+      const list = byTarget.get(targetDir) ?? [];
+      list.push(harness);
+      byTarget.set(targetDir, list);
+    }
+
+    for (const [targetDir, targetHarnesses] of byTarget.entries()) {
+      const isSameDir =
+        path.relative(bundledDir, targetDir) === "" ||
+        bundledDir.toLowerCase() === targetDir.toLowerCase();
+
+      if (isSameDir) {
+        skillPlans.push({
+          targetDir,
+          harnesses: targetHarnesses,
+          skills: skillNames,
+          action: "skipped_same_dir",
+        });
+        continue;
+      }
+
+      if (!options.dryRun) {
+        await fs.mkdir(targetDir, { recursive: true });
+        for (const skill of skillNames) {
+          await fs.cp(path.join(bundledDir, skill), path.join(targetDir, skill), {
+            recursive: true,
+            force: true,
+          });
+        }
+      }
+
+      skillPlans.push({
+        targetDir,
+        harnesses: targetHarnesses,
+        skills: skillNames,
+        action: "install",
+      });
+    }
+  }
+
   return {
     dryRun: options.dryRun,
     plans,
+    skillPlans,
   };
 }
