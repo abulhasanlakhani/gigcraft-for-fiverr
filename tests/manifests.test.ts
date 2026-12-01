@@ -45,11 +45,13 @@ describe("cross-harness manifests & Agent Skills validation", () => {
     const serverJson = await readJson<{
       name: string;
       title: string;
+      description: string;
       version: string;
       packages: Array<{ identifier: string; registryBaseUrl: string; version: string }>;
     }>("server.json");
     expect(pkgJson.mcpName).toBe(serverJson.name);
     expect(serverJson.title).toBeTruthy();
+    expect(serverJson.description.length).toBeLessThanOrEqual(100);
     expect(serverJson.version).toBe(pkgJson.version);
     expect(serverJson.packages[0]?.identifier).toBe(pkgJson.name);
     expect(serverJson.packages[0]?.version).toBe(pkgJson.version);
