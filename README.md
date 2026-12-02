@@ -9,19 +9,49 @@
 
 > **Disclaimer:** `gigcraft-for-fiverr` is an **unofficial, independent** open-source toolkit. It is **not affiliated with, endorsed by, or sponsored by Fiverr International Ltd.** It operates strictly alongside Fiverr's official public remote MCP server (`https://mcp.fiverr.com/mcp`) with zero web scraping and zero unauthorized automation.
 
-Cross-harness **Agent Skills (`SKILL.md`)**, **native plugin manifests**, and a **thin local Companion MCP Server** built to work seamlessly across **Claude (Desktop & Code)**, **GitHub Copilot (VS Code & CLI)**, **Antigravity**, **OpenAI Codex CLI**, and **Cursor**.
+**AI-powered Fiverr talent sourcing for buyers and AI-search discoverability audits for sellers** — packaged as cross-harness **Agent Skills (`SKILL.md`)**, **native plugin manifests**, and a **local Companion MCP Server**.
+
+Works across **Claude (Desktop & Code)**, **GitHub Copilot (VS Code & CLI)**, **Antigravity**, **OpenAI Codex CLI**, and **Cursor**. Runs 100% locally via Node.js — **no API keys, paid accounts, or Fiverr login required** to start.
 
 ---
 
-## Why This Exists
+## Who Is This For?
+
+### For Buyers — Hire Top Freelancers With Confidence
+*For founders, product teams, solo developers, and business owners looking to get work done on Fiverr without guessing or getting burned.*
+
+- **Turn an idea or repo into a sharp brief (`gigcraft-brief-builder`):** Point your AI assistant at a feature spec, bug report, or local codebase to generate deliverables, out-of-scope guardrails, milestones, budget range, and screening questions (without leaking secrets or PII).
+- **Find & vet live talent objectively (`gigcraft-talent-sourcing`):** Searches live Fiverr sellers, inspects their actual published gig tiers and **recent** client reviews, and ranks candidates using deterministic 0–100 weighted math (Quality-First, Budget-First, or Urgent presets) with transparent red flags.
+- **Track shortlists & export cleanly:** Save candidates across sessions (`shortlisted`, `contacted`, `hired`, `rejected`), export formula-safe Markdown/CSV comparison tables, or hand off your brief to Fiverr's Mira headhunter. All messaging, custom quotes, and hiring happen directly on `fiverr.com`.
+
+> **Example buyer prompt:**  
+> *"Find me 5 vetted Next.js + Stripe developers on Fiverr under $600 who can deliver within 7 days and speak English. Check their recent reviews for red flags, score them with quality weighted highest, save the top 3 to a shortlist called `stripe-checkout-v1`, and export a Markdown comparison table."*
+
+### For Sellers — Get Discovered by AI Buyers & Win More Work
+*For Fiverr freelancers, developers, designers, and agencies who want to rank higher, price smarter, and convert more clients.*
+
+Buyers are increasingly discovering Fiverr talent through AI assistants connected to Fiverr's official MCP (`find_freelancers`), which surfaces **at most 5 sellers per query**. `gigcraft-for-fiverr` lets you run that exact discovery pipeline in reverse (`gigcraft-seller-audit`):
+
+- **Audit your AI-search visibility:** Probe real buyer queries to see whether you appear in the top 5 AI-recommended sellers — and how an AI assistant reads and summarizes your profile, gigs, and recent reviews.
+- **Benchmark your tier pricing against top competitors:** Pull live Basic, Standard, and Premium prices from the top-ranked sellers in your niche and compute exact market quartiles (`min`, `p25`, `median`, `p75`, `p90`, `max`) so you know whether you are underpricing or priced out.
+- **Track rank & pricing changes over time:** Record local audit snapshots before and after updating your gig titles, descriptions, or packages, then diff rank movement, visibility gain/loss, review growth, and competitor churn.
+
+> **Example seller prompt:**  
+> *"Audit my Fiverr profile `@your_username` for the buyer query 'Next.js Core Web Vitals optimization for SaaS'. Show whether I appear in the top 5 AI search results, benchmark my Basic/Standard/Premium prices against the top ranked competitors, save an audit snapshot, and tell me the top 3 edits to improve my AI ranking."*
+
+See [docs/examples.md](./docs/examples.md) for more copy-paste buyer, seller, and codebase-to-brief prompts.
+
+---
+
+## Why Pair With Fiverr's Official MCP?
 
 Fiverr operates an official remote MCP server at `https://mcp.fiverr.com/mcp` exposing 7 model-callable tools for public talent discovery and Mira headhunting (`find_freelancers`, `get_seller_profile`, `get_seller_reviews_summary`, `list_seller_gigs`, `list_seller_reviews`, `talk_to_mira`, `take_brief_to_mira`).
 
-`gigcraft-for-fiverr` pairs directly with that official endpoint (never proxying or scraping it) to add what raw discovery tools lack:
+`gigcraft-for-fiverr` pairs directly alongside that official endpoint (never proxying or scraping it) to add what raw search tools lack:
 
-- **Buyer Track:** Turn vague specs or codebases into structured briefs, vet live candidates, rank them with deterministic weighted scoring (no LLM math bias), persist shortlists across sessions, and export formula-safe CSV/Markdown matrices.
-- **Seller Track:** Run Fiverr's MCP in reverse to audit how AI assistants rank and summarize your gigs, compute competitor tier pricing quartiles (`p25`/`median`/`p75`/`p90`), track AI-discoverability snapshots over time, and diff rank/pricing changes.
-- **Security by Default:** Sanitizes untrusted marketplace text against prompt injection, validates `https://*.fiverr.com` URLs, keeps local state in your user profile directory (`GIGCRAFT_DATA_DIR` override), and returns exports directly as tool output without arbitrary workspace writes.
+- **Deterministic Math & Benchmarks:** Repeatable weighted rubric scoring and pricing quartile statistics — no LLM mental-math drift.
+- **Local Cross-Session State:** Persistent buyer shortlists and seller audit history stored privately on your machine (`GIGCRAFT_DATA_DIR` override).
+- **Security by Default:** Sanitizes untrusted marketplace text against prompt injection, allowlists `https://*.fiverr.com` URLs, neutralizes CSV spreadsheet formulas, and returns exports directly as tool output without arbitrary workspace writes.
 
 ---
 
@@ -69,6 +99,14 @@ npx -y gigcraft-for-fiverr setup --harness codex --scope global --with-skills
 
 ```bash
 npx skills add abulhasanlakhani/gigcraft-for-fiverr
+```
+
+### Option C: 30-Second Test Drive (No Client Config Required)
+
+Inspect all 6 companion tools and test inputs/outputs in a local browser UI using the official MCP Inspector (requires Node.js >= 20):
+
+```bash
+npx @modelcontextprotocol/inspector npx -y gigcraft-for-fiverr serve
 ```
 
 ---
