@@ -6,6 +6,7 @@
 [![Glama MCP server](https://glama.ai/mcp/servers/abulhasanlakhani/gigcraft-for-fiverr/badges/score.svg)](https://glama.ai/mcp/servers/abulhasanlakhani/gigcraft-for-fiverr)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](./package.json)
+[![GigCraft for Fiverr MCP server](https://mcprush.com/badge/gigcraft-for-fiverr-mcp/card.svg)](https://mcprush.com/to/gigcraft-for-fiverr-mcp?ref=badge)
 
 > **Disclaimer:** `gigcraft-for-fiverr` is an **unofficial, independent** open-source toolkit. It is **not affiliated with, endorsed by, or sponsored by Fiverr International Ltd.** It operates strictly alongside Fiverr's official public remote MCP server (`https://mcp.fiverr.com/mcp`) with zero web scraping and zero unauthorized automation.
 
