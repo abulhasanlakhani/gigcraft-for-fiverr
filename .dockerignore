@@ -4,6 +4,7 @@ coverage
 .git
 .github
 site
+video
 tests
 *.log
 .env

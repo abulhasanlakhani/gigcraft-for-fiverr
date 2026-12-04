@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.520 --> 00:00:02.523
+Hiring on Fiverr through AI chat,
+
+2
+00:00:02.852 --> 00:00:05.600
+or wondering if AI assistants even surface your gigs,
+
+3
+00:00:05.700 --> 00:00:09.464
+usually feels like guesswork. Raw search replies lack deterministic
+
+4
+00:00:09.484 --> 00:00:12.329
+math, red-flag checks, or persistent memory.
+
+5
+00:00:13.627 --> 00:00:16.804
+GigCraft for Fiverr solves both with an open-source two-server
+
+6
+00:00:16.824 --> 00:00:20.552
+companion architecture. Your AI client queries Fiverr's official
+
+7
+00:00:20.572 --> 00:00:24.483
+remote MCP directly, while GigCraft runs locally over stdio
+
+8
+00:00:24.503 --> 00:00:27.780
+to sanitize untrusted text, compute exact scores,
+
+9
+00:00:27.844 --> 00:00:29.150
+and store data privately.
+
+10
+00:00:30.460 --> 00:00:33.088
+Buyers rank vetted talent from 0–100,
+
+11
+00:00:33.212 --> 00:00:35.372
+catch budget or delivery red flags,
+
+12
+00:00:35.436 --> 00:00:39.128
+and export clean shortlists. Sellers probe top-five AI search
+
+13
+00:00:39.148 --> 00:00:41.920
+results, benchmark tier pricing quartiles,
+
+14
+00:00:41.997 --> 00:00:43.495
+and diff rank gains over time.
+
+15
+00:00:44.793 --> 00:00:47.108
+Setup takes one command with Node.js 20+,
+
+16
+00:00:47.149 --> 00:00:49.765
+with zero API keys or login required.
+
+17
+00:00:49.971 --> 00:00:53.822
+Choose Claude, Copilot, Antigravity, Codex,
+
+18
+00:00:53.842 --> 00:00:56.430
+or Cursor in the interactive builder below and start
+
+19
+00:00:56.450 --> 00:00:57.227
+in seconds.

@@ -6,7 +6,8 @@ Security fixes are applied to the latest release on the `main` branch.
 
 | Version | Supported |
 | :--- | :--- |
-| `0.1.x` | Yes |
+| `0.2.x` | Yes |
+| `0.1.x` | Security fixes only |
 
 ## Security Boundaries of This Project
 
@@ -14,6 +15,7 @@ Security fixes are applied to the latest release on the `main` branch.
 - **Untrusted Marketplace Text:** External seller profiles, gig descriptions, and reviews are sanitized against prompt-injection directives, control/bidi characters, unsafe non-Fiverr URLs, and CSV formula injection.
 - **Local Loopback Binding:** Optional Streamable HTTP mode (`--http`) binds to `127.0.0.1` by default.
 - **No Arbitrary Workspace Writes:** `export_report` returns Markdown/CSV directly as tool output rather than writing arbitrary paths on disk.
+- **Self-Hosted Pages & Media Integrity:** The GitHub Pages hub enforces a strict `default-src 'none'` Content-Security-Policy (`media-src 'self'`, zero third-party video embeds or analytics trackers) and verifies SHA-256 checksums on release media assets during deployment.
 
 ## Reporting a Vulnerability
 

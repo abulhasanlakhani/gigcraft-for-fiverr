@@ -1,0 +1,34 @@
+{
+  "name": "gigcraft-video-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Isolated Remotion 1080p 60fps explainer & deep-dive video pipeline for gigcraft-for-fiverr (excluded from npm tarball and Docker image).",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "fixtures": "tsx scripts/generate-fixtures.ts",
+    "audio": "tsx scripts/generate-audio.ts",
+    "render": "tsx scripts/render-and-master.ts",
+    "build:all": "npm run fixtures && npm run audio && npm run render",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "msedge-tts": "^2.1.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "ws": "^8.23.1"
+  }
+}

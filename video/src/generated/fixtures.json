@@ -1,0 +1,410 @@
+{
+  "generatedBy": "gigcraft-for-fiverr real domain modules (100% anonymized synthetic handles)",
+  "buyer": {
+    "query": "Next.js + Stripe SaaS checkout under $600 within 7 days",
+    "scoredCandidates": [
+      {
+        "rank": 1,
+        "username": "alex_nextjs",
+        "displayName": "Alex Lindqvist",
+        "url": "https://www.fiverr.com/alex_nextjs",
+        "totalScore": 100,
+        "breakdown": {
+          "rating": 100,
+          "reviews": 95.03,
+          "priceFit": 100,
+          "deliveryFit": 100,
+          "sellerLevel": 96,
+          "responsiveness": 100
+        },
+        "flags": [],
+        "sanitizationWarnings": [],
+        "missingFields": [],
+        "metrics": {
+          "ratingScore": 5,
+          "reviewCount": 184,
+          "priceUsd": 480,
+          "deliveryDays": 5,
+          "sellerLevel": "top_rated_seller",
+          "responseTimeHours": 1
+        }
+      },
+      {
+        "rank": 2,
+        "username": "maya_stripe",
+        "displayName": "Maya Chen",
+        "url": "https://www.fiverr.com/maya_stripe",
+        "totalScore": 94.16,
+        "breakdown": {
+          "rating": 100,
+          "reviews": 83.83,
+          "priceFit": 82,
+          "deliveryFit": 100,
+          "sellerLevel": 84,
+          "responsiveness": 90
+        },
+        "flags": [],
+        "sanitizationWarnings": [],
+        "missingFields": [],
+        "metrics": {
+          "ratingScore": 4.9,
+          "reviewCount": 92,
+          "priceUsd": 540,
+          "deliveryDays": 6,
+          "sellerLevel": "level_two_seller",
+          "responseTimeHours": 2
+        }
+      },
+      {
+        "rank": 3,
+        "username": "liam_fullstack",
+        "displayName": "Liam O'Connor",
+        "url": "https://www.fiverr.com/liam_fullstack",
+        "totalScore": 92.27,
+        "breakdown": {
+          "rating": 92.5,
+          "reviews": 73.06,
+          "priceFit": 100,
+          "deliveryFit": 100,
+          "sellerLevel": 84,
+          "responsiveness": 90
+        },
+        "flags": [],
+        "sanitizationWarnings": [],
+        "missingFields": [],
+        "metrics": {
+          "ratingScore": 4.8,
+          "reviewCount": 47,
+          "priceUsd": 420,
+          "deliveryDays": 7,
+          "sellerLevel": "level_two_seller",
+          "responseTimeHours": 3
+        }
+      },
+      {
+        "rank": 4,
+        "username": "priya_saas",
+        "displayName": "Priya Nair",
+        "url": "https://www.fiverr.com/priya_saas",
+        "totalScore": 89.28,
+        "breakdown": {
+          "rating": 100,
+          "reviews": 77.99,
+          "priceFit": 59.5,
+          "deliveryFit": 100,
+          "sellerLevel": 84,
+          "responsiveness": 90
+        },
+        "flags": [],
+        "sanitizationWarnings": [
+          "notes:instruction_override,tool_or_score_manipulation"
+        ],
+        "missingFields": [],
+        "metrics": {
+          "ratingScore": 4.9,
+          "reviewCount": 64,
+          "priceUsd": 590,
+          "deliveryDays": 6,
+          "sellerLevel": "level_two_seller",
+          "responseTimeHours": 2
+        }
+      },
+      {
+        "rank": 5,
+        "username": "devon_rapid",
+        "displayName": "Devon Brooks",
+        "url": "https://www.fiverr.com/devon_rapid",
+        "totalScore": 42.95,
+        "breakdown": {
+          "rating": 62.5,
+          "reviews": 58.8,
+          "priceFit": 16,
+          "deliveryFit": 12.14,
+          "sellerLevel": 68,
+          "responsiveness": 65
+        },
+        "flags": [
+          "over_max_budget($780>$600)",
+          "exceeds_max_delivery(12d>7d)",
+          "low_rating(4.4)",
+          "partial_skill_match(0/2)"
+        ],
+        "sanitizationWarnings": [],
+        "missingFields": [],
+        "metrics": {
+          "ratingScore": 4.4,
+          "reviewCount": 19,
+          "priceUsd": 780,
+          "deliveryDays": 12,
+          "sellerLevel": "level_one_seller",
+          "responseTimeHours": 9
+        }
+      }
+    ],
+    "shortlistEntries": [
+      {
+        "projectId": "stripe-checkout-v1",
+        "username": "alex_nextjs",
+        "displayName": "Alex Lindqvist",
+        "url": "https://www.fiverr.com/alex_nextjs",
+        "status": "contacted",
+        "score": 100,
+        "quotedPriceUsd": 480,
+        "deliveryDays": 5,
+        "sellerLevel": "top_rated_seller",
+        "ratingScore": 5,
+        "reviewCount": 184,
+        "tags": [
+          "nextjs",
+          "stripe",
+          "vetted"
+        ],
+        "notes": "Clean webhook architecture; fast 1h response",
+        "sanitizationWarnings": [],
+        "createdAt": "2026-12-01T09:00:00.000Z",
+        "updatedAt": "2026-12-04T09:30:00.000Z"
+      },
+      {
+        "projectId": "stripe-checkout-v1",
+        "username": "maya_stripe",
+        "displayName": "Maya Chen",
+        "url": "https://www.fiverr.com/maya_stripe",
+        "status": "shortlisted",
+        "score": 94.16,
+        "quotedPriceUsd": 540,
+        "deliveryDays": 6,
+        "sellerLevel": "level_two_seller",
+        "ratingScore": 4.9,
+        "reviewCount": 92,
+        "tags": [
+          "nextjs",
+          "stripe",
+          "vetted"
+        ],
+        "notes": "Strong SaaS fit",
+        "sanitizationWarnings": [],
+        "createdAt": "2026-12-01T09:00:00.000Z",
+        "updatedAt": "2026-12-04T09:30:00.000Z"
+      },
+      {
+        "projectId": "stripe-checkout-v1",
+        "username": "liam_fullstack",
+        "displayName": "Liam O'Connor",
+        "url": "https://www.fiverr.com/liam_fullstack",
+        "status": "shortlisted",
+        "score": 92.27,
+        "quotedPriceUsd": 420,
+        "deliveryDays": 7,
+        "sellerLevel": "level_two_seller",
+        "ratingScore": 4.8,
+        "reviewCount": 47,
+        "tags": [
+          "nextjs",
+          "stripe",
+          "vetted"
+        ],
+        "notes": "Strong SaaS fit",
+        "sanitizationWarnings": [],
+        "createdAt": "2026-12-01T09:00:00.000Z",
+        "updatedAt": "2026-12-04T09:30:00.000Z"
+      }
+    ],
+    "markdownReport": "# Fiverr Candidate Shortlist: stripe-checkout-v1\n\n_Generated by gigcraft-for-fiverr (unofficial companion toolkit). All hiring and checkout happen directly on fiverr.com._\n\n| Seller | Status | Score | Price (USD) | Delivery | Level | Rating (Reviews) | Notes | Link |\n| :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- | :--- |\n| Alex Lindqvist (@alex_nextjs) | contacted | 100 | $480 | 5d | top_rated_seller | 5 (184) | Clean webhook architecture; fast 1h response | [Profile](https://www.fiverr.com/alex_nextjs) |\n| Maya Chen (@maya_stripe) | shortlisted | 94.16 | $540 | 6d | level_two_seller | 4.9 (92) | Strong SaaS fit | [Profile](https://www.fiverr.com/maya_stripe) |\n| Liam O'Connor (@liam_fullstack) | shortlisted | 92.27 | $420 | 7d | level_two_seller | 4.8 (47) | Strong SaaS fit | [Profile](https://www.fiverr.com/liam_fullstack) |",
+    "csvReport": "project_id,username,display_name,status,score,quoted_price_usd,delivery_days,seller_level,rating_score,review_count,tags,notes,url,updated_at\nstripe-checkout-v1,alex_nextjs,Alex Lindqvist,contacted,100,480,5,top_rated_seller,5,184,nextjs; stripe; vetted,Clean webhook architecture; fast 1h response,https://www.fiverr.com/alex_nextjs,2026-12-04T09:30:00.000Z\nstripe-checkout-v1,maya_stripe,Maya Chen,shortlisted,94.16,540,6,level_two_seller,4.9,92,nextjs; stripe; vetted,Strong SaaS fit,https://www.fiverr.com/maya_stripe,2026-12-04T09:30:00.000Z\nstripe-checkout-v1,liam_fullstack,Liam O'Connor,shortlisted,92.27,420,7,level_two_seller,4.8,47,nextjs; stripe; vetted,Strong SaaS fit,https://www.fiverr.com/liam_fullstack,2026-12-04T09:30:00.000Z"
+  },
+  "seller": {
+    "handle": "nordic_saas",
+    "query": "Next.js Core Web Vitals optimization for SaaS",
+    "topFiveOrder": [
+      "vitals_studio",
+      "nordic_saas",
+      "edge_perf",
+      "core_metrics",
+      "saas_boost"
+    ],
+    "benchmarks": {
+      "totalObservations": 15,
+      "uniqueSellers": 5,
+      "tiers": [
+        {
+          "tier": "basic",
+          "sampleSize": 5,
+          "priceUsd": {
+            "count": 5,
+            "min": 160,
+            "p25": 190,
+            "median": 195,
+            "mean": 215,
+            "p75": 240,
+            "p90": 270,
+            "max": 290
+          },
+          "deliveryDays": {
+            "count": 5,
+            "min": 3,
+            "p25": 3,
+            "median": 4,
+            "mean": 4,
+            "p75": 5,
+            "p90": 5,
+            "max": 5
+          },
+          "sellerPosition": {
+            "sellerPriceUsd": 195,
+            "percentileRank": 60,
+            "deltaFromMedianUsd": 0,
+            "deltaFromMedianPct": 0,
+            "positioning": "value_band"
+          }
+        },
+        {
+          "tier": "standard",
+          "sampleSize": 5,
+          "priceUsd": {
+            "count": 5,
+            "min": 320,
+            "p25": 390,
+            "median": 420,
+            "mean": 440,
+            "p75": 490,
+            "p90": 544,
+            "max": 580
+          },
+          "deliveryDays": {
+            "count": 5,
+            "min": 5,
+            "p25": 5,
+            "median": 6,
+            "mean": 6,
+            "p75": 7,
+            "p90": 7,
+            "max": 7
+          },
+          "sellerPosition": {
+            "sellerPriceUsd": 390,
+            "percentileRank": 40,
+            "deltaFromMedianUsd": -30,
+            "deltaFromMedianPct": -7.14,
+            "positioning": "value_band"
+          }
+        },
+        {
+          "tier": "premium",
+          "sampleSize": 5,
+          "priceUsd": {
+            "count": 5,
+            "min": 620,
+            "p25": 740,
+            "median": 790,
+            "mean": 844,
+            "p75": 920,
+            "p90": 1058,
+            "max": 1150
+          },
+          "deliveryDays": {
+            "count": 5,
+            "min": 7,
+            "p25": 8,
+            "median": 9,
+            "mean": 9.2,
+            "p75": 10,
+            "p90": 11.2,
+            "max": 12
+          },
+          "sellerPosition": {
+            "sellerPriceUsd": 790,
+            "percentileRank": 60,
+            "deltaFromMedianUsd": 0,
+            "deltaFromMedianPct": 0,
+            "positioning": "value_band"
+          }
+        }
+      ]
+    },
+    "baselineSnapshot": {
+      "id": "snap_baseline_01",
+      "sellerUsername": "nordic_saas",
+      "query": "Next.js Core Web Vitals optimization for SaaS",
+      "capturedAt": "2026-11-18T10:00:00.000Z",
+      "appearedInTopResults": true,
+      "rankPosition": 4,
+      "totalReturnedSellers": 5,
+      "sellerRating": 4.9,
+      "sellerReviewCount": 74,
+      "sellerBasicPriceUsd": 175,
+      "sellerStandardPriceUsd": 350,
+      "sellerPremiumPriceUsd": 720,
+      "competitorMedianBasicUsd": 195,
+      "competitorMedianStandardUsd": 420,
+      "competitorMedianPremiumUsd": 790,
+      "competitorUsernames": [
+        "vitals_studio",
+        "edge_perf",
+        "core_metrics",
+        "legacy_perf"
+      ],
+      "notes": "Baseline before clarifying SaaS LCP/INP deliverables",
+      "sanitizationWarnings": []
+    },
+    "currentSnapshot": {
+      "id": "snap_current_02",
+      "sellerUsername": "nordic_saas",
+      "query": "Next.js Core Web Vitals optimization for SaaS",
+      "capturedAt": "2026-12-04T10:00:00.000Z",
+      "appearedInTopResults": true,
+      "rankPosition": 2,
+      "totalReturnedSellers": 5,
+      "sellerRating": 5,
+      "sellerReviewCount": 88,
+      "sellerBasicPriceUsd": 195,
+      "sellerStandardPriceUsd": 390,
+      "sellerPremiumPriceUsd": 790,
+      "competitorMedianBasicUsd": 195,
+      "competitorMedianStandardUsd": 420,
+      "competitorMedianPremiumUsd": 790,
+      "competitorUsernames": [
+        "vitals_studio",
+        "edge_perf",
+        "core_metrics",
+        "saas_boost"
+      ],
+      "notes": "Aligned Standard tier at $390 value band + added SaaS CWV scope",
+      "sanitizationWarnings": []
+    },
+    "snapshotDiff": {
+      "sellerUsername": "nordic_saas",
+      "query": "Next.js Core Web Vitals optimization for SaaS",
+      "baselineId": "snap_baseline_01",
+      "currentId": "snap_current_02",
+      "baselineCapturedAt": "2026-11-18T10:00:00.000Z",
+      "currentCapturedAt": "2026-12-04T10:00:00.000Z",
+      "visibilityChange": "maintained_visible",
+      "rankDelta": 2,
+      "ratingDelta": 0.1,
+      "reviewCountDelta": 14,
+      "priceDeltasUsd": {
+        "basic": 20,
+        "standard": 40,
+        "premium": 70
+      },
+      "competitorTurnover": {
+        "entered": [
+          "saas_boost"
+        ],
+        "exited": [
+          "legacy_perf"
+        ],
+        "retained": [
+          "vitals_studio",
+          "edge_perf",
+          "core_metrics"
+        ]
+      },
+      "summary": "Improved rank by +2 (#4 -> #2); reviews +14"
+    }
+  },
+  "setup": {
+    "cliCommand": "npx -y gigcraft-for-fiverr setup --harness claude --scope workspace --with-skills",
+    "claudeConfigJson": "{\n  \"mcpServers\": {\n    \"fiverr\": {\n      \"type\": \"http\",\n      \"url\": \"https://mcp.fiverr.com/mcp\"\n    },\n    \"gigcraft-for-fiverr\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"gigcraft-for-fiverr\",\n        \"serve\"\n      ]\n    }\n  }\n}"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "releaseTag": "site-media-v1",
+  "targetLoudnessLufs": -16,
+  "videos": [
+    {
+      "slug": "hero-explainer",
+      "compositionId": "HeroExplainer",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "durationSeconds": 58.5,
+      "integratedLoudnessLufs": -16.04,
+      "truePeakDb": -1.5,
+      "assets": {
+        "mp4": {
+          "filename": "hero-explainer.mp4",
+          "sha256": "3c5aa46661a6121bce8faabc9de73580d9583e2915ec34c9addb096dd7e2bc37",
+          "bytes": 7976009
+        },
+        "webm": {
+          "filename": "hero-explainer.webm",
+          "sha256": "ee1f358a445f2f17ea394b917ce711f0aa52073e21d2a185a479ccd930271fd9",
+          "bytes": 8016770
+        },
+        "poster": {
+          "filename": "hero-explainer-poster.webp",
+          "sha256": "8ff34a7be009d5c7487fe0b4d16273f302544082b572692429061d4f7d641e5c",
+          "bytes": 129378
+        },
+        "captions": {
+          "filename": "hero-explainer.vtt",
+          "sha256": "cdf68e390f3b8c0dbb02c03e9ac9909b125d8dd937b0aadfefc94ce9c8f70124",
+          "bytes": 1510
+        }
+      }
+    },
+    {
+      "slug": "buyer-deep-dive",
+      "compositionId": "BuyerDeepDive",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "durationSeconds": 33.4,
+      "integratedLoudnessLufs": -16.11,
+      "truePeakDb": -1.5,
+      "assets": {
+        "mp4": {
+          "filename": "buyer-deep-dive.mp4",
+          "sha256": "554fc316d107da7c755960c2acac35c52ee85f50d1a004cf773579bfb589c23c",
+          "bytes": 3725700
+        },
+        "webm": {
+          "filename": "buyer-deep-dive.webm",
+          "sha256": "5a0bc3e60c21f878e2b151e9ce330755bfa48a23f83219e10e398829e007e1c2",
+          "bytes": 3724210
+        },
+        "poster": {
+          "filename": "buyer-deep-dive-poster.webp",
+          "sha256": "debc1672b1faf42e925798b05d22e87318adfff97401013d32754523b6cc04a8",
+          "bytes": 87684
+        },
+        "captions": {
+          "filename": "buyer-deep-dive.vtt",
+          "sha256": "25b125e2b6fee0f72230da6b33f356ab6ef6eff49a99b7bc2f1e67490fbd77b8",
+          "bytes": 894
+        }
+      }
+    },
+    {
+      "slug": "seller-deep-dive",
+      "compositionId": "SellerDeepDive",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "durationSeconds": 34.37,
+      "integratedLoudnessLufs": -16.04,
+      "truePeakDb": -1.5,
+      "assets": {
+        "mp4": {
+          "filename": "seller-deep-dive.mp4",
+          "sha256": "ba49fc250fafcb5a56ddcdf6cf9e85d02a7bdfaf6e6faad02d26f3170985af1d",
+          "bytes": 2627578
+        },
+        "webm": {
+          "filename": "seller-deep-dive.webm",
+          "sha256": "3a55c2a355b08e6dbc1fc0c2506f191b1e437a131518aabce44f566f13aaa35e",
+          "bytes": 3092314
+        },
+        "poster": {
+          "filename": "seller-deep-dive-poster.webp",
+          "sha256": "1e13e59e0f4a901c9075ad1d429a26b8a64487669401ef5d80babead7a0a733f",
+          "bytes": 81434
+        },
+        "captions": {
+          "filename": "seller-deep-dive.vtt",
+          "sha256": "ccf8ba1068ee7f51f3918ecf4489b9b96dfbe403dcde812530be8d85f1a745de",
+          "bytes": 879
+        }
+      }
+    }
+  ]
+}
