@@ -588,6 +588,132 @@ a:hover {
   line-height: 1.6;
 }
 
+.builder-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 1.25rem;
+}
+
+.builder-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.25rem;
+}
+
+.builder-field-full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 760px) {
+  .builder-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+.builder-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.48rem;
+}
+
+.seg-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.seg-group-wrap {
+  display: flex;
+}
+
+.seg-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  padding: 0.48rem 0.88rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.seg-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.seg-btn:focus-visible,
+.copy-btn:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.seg-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.seg-group-sm .seg-btn {
+  padding: 0.32rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.builder-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 1.15rem;
+}
+
+.builder-meta strong {
+  color: var(--text);
+}
+
+.builder-meta code {
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.builder-prompt-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.2rem;
+}
+
+.builder-prompt-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.8rem;
+}
+
+.inspector-panel {
+  margin-bottom: 0;
+}
+
 .tools-table-wrap {
   overflow-x: auto;
   background: var(--bg-elevated);
