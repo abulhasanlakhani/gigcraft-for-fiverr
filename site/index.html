@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>GigCraft for Fiverr — AI Sourcing for Buyers &amp; AI-Search Audits for Sellers</title>
+    <meta
+      name="description"
+      content="Unofficial, open-source Agent Skills and local Companion MCP Server paired with Fiverr's official MCP server for deterministic buyer candidate scoring and seller AI-discoverability audits."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="disclaimer-bar" role="note" aria-label="Independent project disclaimer">
+      <p>
+        <strong>Independent &amp; Unofficial:</strong> <code>gigcraft-for-fiverr</code> is an open-source companion toolkit and is
+        <strong>not affiliated with, endorsed by, or sponsored by Fiverr International Ltd.</strong> It pairs strictly with Fiverr's
+        official public MCP server (<code>https://mcp.fiverr.com/mcp</code>) — zero web scraping, zero credential handling, and zero unauthorized automation.
+      </p>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./">
+          <img src="./favicon.svg" alt="" width="28" height="28" />
+          <span>gigcraft-for-fiverr</span>
+          <span class="brand-tag">v0.2.0 · MIT</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#who-its-for">Buyers &amp; Sellers</a>
+          <a href="#architecture">How It Works</a>
+          <a href="#setup">Quick Start</a>
+          <a href="#tools">Tools</a>
+          <a href="#security">Trust &amp; ToS</a>
+          <a class="nav-cta" href="https://github.com/abulhasanlakhani/gigcraft-for-fiverr">GitHub Repo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero">
+        <div class="container">
+          <div class="pill-row">
+            <span class="pill">100% Local via Node.js &ge; 20</span>
+            <span class="pill">No API Keys or Login Needed</span>
+            <span class="pill">Claude · Copilot · Antigravity · Codex · Cursor</span>
+          </div>
+          <h1>Hire Smarter on Fiverr — or Audit How AI Assistants Rank Your Gigs</h1>
+          <p class="hero-lead">
+            Pair Fiverr's official MCP server with deterministic 0–100 candidate scoring, persistent local shortlists,
+            competitor tier pricing quartiles, and seller AI-discoverability snapshot diffs right inside your favorite AI assistant.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-buyer" href="#buyer-track">For Buyers: Source &amp; Vet Talent</a>
+            <a class="btn btn-seller" href="#seller-track">For Sellers: Audit AI Visibility</a>
+            <a class="btn btn-neutral" href="#setup">One-Command Setup</a>
+          </div>
+          <div class="registry-links" aria-label="Published registries and inspections">
+            <span>Published &amp; inspected on:</span>
+            <a href="https://www.npmjs.com/package/gigcraft-for-fiverr">npm (gigcraft-for-fiverr)</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=gigcraft-for-fiverr">Official MCP Registry</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="https://glama.ai/mcp/servers/abulhasanlakhani/gigcraft-for-fiverr">Glama (Rated A across all 6 tools)</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="https://github.com/abulhasanlakhani/gigcraft-for-fiverr/blob/main/ROADMAP.md">Public Roadmap</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="who-its-for" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Two Dedicated Tracks</span>
+            <h2>Built for Both Sides of the Marketplace</h2>
+            <p>
+              Whether you're hiring a specialist for a critical milestone or positioning your own freelance services for AI-driven discovery,
+              GigCraft turns raw chat replies into repeatable, verifiable decisions.
+            </p>
+          </div>
+
+          <div class="tracks-grid">
+            <article id="buyer-track" class="track-card track-buyer">
+              <span class="track-badge">Buyer Track</span>
+              <h3>Hire Top Freelancers With Confidence</h3>
+              <p class="track-subtitle">
+                For founders, product teams, agencies, and solo builders outsourcing development, design, content, or operations.
+              </p>
+              <ul class="feature-list">
+                <li>
+                  <strong>Turn specs or codebases into crisp briefs (<code>gigcraft-brief-builder</code>):</strong>
+                  Generate deliverables, out-of-scope guardrails, budget milestones, and screening questions without exposing secrets.
+                </li>
+                <li>
+                  <strong>Vet &amp; score objectively (<code>gigcraft-talent-sourcing</code>):</strong>
+                  Inspect published gig tiers and <em>recent</em> client reviews, then rank sellers 0–100 with transparent Quality, Budget, or Urgent rubrics.
+                </li>
+                <li>
+                  <strong>Track shortlists &amp; export cleanly:</strong>
+                  Save candidates locally across sessions (<code>shortlisted</code>, <code>contacted</code>, <code>hired</code>, <code>rejected</code>), export formula-safe CSV/Markdown tables, or hand off to Mira.
+                </li>
+              </ul>
+              <div class="prompt-box">
+                <div class="prompt-header">
+                  <span>Starter Buyer Prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="buyer-prompt">Copy prompt</button>
+                </div>
+                <p id="buyer-prompt" class="prompt-text">
+                  Find me 5 vetted Next.js + Stripe developers on Fiverr under $600 who can deliver within 7 days and speak English. Check their recent reviews for red flags, score them with quality weighted highest, save the top 3 to a shortlist called stripe-checkout-v1, and export a Markdown comparison table.
+                </p>
+              </div>
+            </article>
+
+            <article id="seller-track" class="track-card track-seller">
+              <span class="track-badge">Seller Track</span>
+              <h3>See How AI Buyers Rank &amp; Price Your Gigs</h3>
+              <p class="track-subtitle">
+                For Fiverr freelancers, developers, designers, and studios competing as buyers shift to Claude, ChatGPT, and IDE agents.
+              </p>
+              <ul class="feature-list">
+                <li>
+                  <strong>Audit top-5 AI visibility (<code>gigcraft-seller-audit</code>):</strong>
+                  Fiverr's AI search returns at most 5 sellers per prompt — test real buyer queries in reverse to verify whether you surface or miss out.
+                </li>
+                <li>
+                  <strong>Benchmark tier pricing quartiles:</strong>
+                  Compute deterministic <code>p25</code>, <code>median</code>, <code>p75</code>, and <code>p90</code> distributions across Basic, Standard, and Premium tiers to anchor your packages with data.
+                </li>
+                <li>
+                  <strong>Measure rank &amp; competitor shifts over time:</strong>
+                  Save local audit snapshots before and after updating your gigs on Fiverr, then diff rank movement, review velocity, and competitor turnover.
+                </li>
+              </ul>
+              <div class="prompt-box">
+                <div class="prompt-header">
+                  <span>Starter Seller Prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="seller-prompt">Copy prompt</button>
+                </div>
+                <p id="seller-prompt" class="prompt-text">
+                  Audit my Fiverr profile @your_username for the buyer query "Next.js Core Web Vitals optimization for SaaS". Show whether I appear in the top 5 AI search results, benchmark my Basic/Standard/Premium prices against the top ranked competitors, save an audit snapshot, and suggest the top 3 improvements for my own gig structure.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Two-Server Companion Design</span>
+            <h2>How It Works Together</h2>
+            <p>
+              <code>gigcraft-for-fiverr</code> never scrapes or proxies Fiverr. Your AI client talks directly to Fiverr's official remote MCP
+              for live discovery while running GigCraft locally on your machine for deterministic math and private persistence.
+            </p>
+          </div>
+
+          <div class="arch-grid">
+            <div class="arch-card">
+              <div class="arch-step">1. Workflow Layer</div>
+              <h3>3 Cross-Harness Agent Skills</h3>
+              <p>
+                Portable <code>SKILL.md</code> playbooks teach your AI assistant how to clarify scope, vet recent reviews, avoid widget-only tools, and present verified links.
+              </p>
+              <div class="tag-cluster">
+                <code class="code-chip">gigcraft-talent-sourcing</code>
+                <code class="code-chip">gigcraft-seller-audit</code>
+                <code class="code-chip">gigcraft-brief-builder</code>
+              </div>
+            </div>
+
+            <div class="arch-card">
+              <div class="arch-step">2. Live Marketplace Data</div>
+              <h3>Official Fiverr Remote MCP</h3>
+              <p>
+                Operated by Fiverr at <code>https://mcp.fiverr.com/mcp</code> over Streamable HTTP — public search works immediately with no API key or login.
+              </p>
+              <div class="tag-cluster">
+                <code class="code-chip">find_freelancers</code>
+                <code class="code-chip">get_seller_profile</code>
+                <code class="code-chip">list_seller_gigs</code>
+                <code class="code-chip">list_seller_reviews</code>
+                <code class="code-chip">talk_to_mira</code>
+              </div>
+            </div>
+
+            <div class="arch-card">
+              <div class="arch-step">3. Deterministic + Private State</div>
+              <h3>Local Companion MCP Server</h3>
+              <p>
+                Runs locally via <code>stdio</code>, sanitizes untrusted marketplace text against prompt injection, computes exact rubric/quartile math, and stores shortlists on your disk.
+              </p>
+              <div class="tag-cluster">
+                <code class="code-chip">score_candidates</code>
+                <code class="code-chip">manage_shortlist</code>
+                <code class="code-chip">analyze_pricing_benchmarks</code>
+                <code class="code-chip">record_audit_snapshot</code>
+                <code class="code-chip">diff_audit_snapshots</code>
+                <code class="code-chip">export_report</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="setup" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Quick Start</span>
+            <h2>Install in One Command</h2>
+            <p>
+              Requires <strong>Node.js &ge; 20</strong>. Configure Fiverr's official MCP server, the local <code>gigcraft-for-fiverr</code> companion server,
+              and all 3 Agent Skills together (use <code>--dry-run</code> first to preview without modifying files).
+            </p>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-header">
+              <span>Option A — One-Command Setup (Claude, Copilot, Antigravity, Codex)</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-setup">Copy commands</button>
+            </div>
+            <pre id="cmd-setup"><code># 1. Safe dry-run preview (touches no files)
+npx -y gigcraft-for-fiverr setup --harness all --with-skills --dry-run
+
+# 2. Apply for your preferred AI client (claude | copilot | antigravity | codex | all)
+npx -y gigcraft-for-fiverr setup --harness claude --scope workspace --with-skills</code></pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-header">
+              <span>Option B — 30-Second Browser Test Drive via Official MCP Inspector</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-inspector">Copy command</button>
+            </div>
+            <pre id="cmd-inspector"><code>npx @modelcontextprotocol/inspector npx -y gigcraft-for-fiverr serve</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Companion MCP Surface</span>
+            <h2>6 Purpose-Built Tools (All Rated A on Glama)</h2>
+            <p>
+              Designed for zero overlap with Fiverr's 7 discovery tools — every parameter is strictly bounded and documented.
+            </p>
+          </div>
+
+          <div class="tools-table-wrap">
+            <table class="tools-table">
+              <thead>
+                <tr>
+                  <th scope="col">Tool</th>
+                  <th scope="col">Mode</th>
+                  <th scope="col">What It Solves</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>score_candidates</code></td>
+                  <td>Read-only</td>
+                  <td>Deterministic 0–100 weighted scoring across rating, review volume, budget fit, delivery fit, seller level, and response time with transparent red flags.</td>
+                </tr>
+                <tr>
+                  <td><code>manage_shortlist</code></td>
+                  <td>Local state</td>
+                  <td>Persist, list, update, or remove shortlisted candidates (<code>shortlisted</code>, <code>contacted</code>, <code>hired</code>, <code>rejected</code>) across sessions.</td>
+                </tr>
+                <tr>
+                  <td><code>analyze_pricing_benchmarks</code></td>
+                  <td>Read-only</td>
+                  <td>Computes <code>min</code>, <code>p25</code>, <code>median</code>, <code>mean</code>, <code>p75</code>, <code>p90</code>, and <code>max</code> across Basic, Standard, Premium, and Single tiers plus seller percentile positioning.</td>
+                </tr>
+                <tr>
+                  <td><code>record_audit_snapshot</code></td>
+                  <td>Local state</td>
+                  <td>Appends a timestamped seller AI-visibility snapshot (top-5 appearance, rank, tier prices, and competitor usernames) for a buyer query.</td>
+                </tr>
+                <tr>
+                  <td><code>diff_audit_snapshots</code></td>
+                  <td>Read-only</td>
+                  <td>Compares two saved snapshots to measure visibility gain/loss, rank movement, review growth, tier price deltas, and competitor turnover.</td>
+                </tr>
+                <tr>
+                  <td><code>export_report</code></td>
+                  <td>Read-only</td>
+                  <td>Renders spreadsheet-formula-safe RFC-4180 CSV or GitHub-flavored Markdown reports directly as tool output without writing arbitrary workspace files.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="security" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Security &amp; Platform Respect</span>
+            <h2>Fiverr ToS &amp; Privacy by Architecture</h2>
+            <p>
+              Built from day one so buyers and freelancers can use AI workflows safely without risking platform violations or prompt-injection attacks.
+            </p>
+          </div>
+
+          <div class="trust-grid">
+            <div class="trust-card">
+              <h3>Zero Scraping or Automated Account Actions</h3>
+              <p>
+                <code>gigcraft-for-fiverr</code> makes zero outbound requests to <code>fiverr.com</code>, never touches cookies or passwords, and leaves all messaging, gig edits, and checkout strictly to you on <code>fiverr.com</code>.
+              </p>
+            </div>
+            <div class="trust-card">
+              <h3>Prompt-Injection &amp; URL Sanitization</h3>
+              <p>
+                Every external marketplace string is treated as untrusted input — stripping hidden instructions, control/bidi characters, unsafe non-Fiverr URLs, and CSV formulas before scoring or export.
+              </p>
+            </div>
+            <div class="trust-card">
+              <h3>Zero Competitor Plagiarism or PII Harvesting</h3>
+              <p>
+                Schemas enforce interactive single-session bounds, never store or spin competitor gig copy, and never persist third-party review prose or buyer usernames to disk.
+              </p>
+            </div>
+            <div class="trust-card">
+              <h3>100% Private Local Storage</h3>
+              <p>
+                Shortlists and audit snapshots live exclusively in your local OS profile directory (or custom <code>GIGCRAFT_DATA_DIR</code>) via atomic writes — zero cloud telemetry or tracking cookies.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>gigcraft-for-fiverr</strong> &middot; MIT Licensed Open Source by
+          <a href="https://github.com/abulhasanlakhani">Abul Hasan Lakhani</a>.<br />
+          Not affiliated with, endorsed by, or sponsored by Fiverr International Ltd.
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/abulhasanlakhani/gigcraft-for-fiverr">GitHub</a>
+          <a href="https://www.npmjs.com/package/gigcraft-for-fiverr">npm</a>
+          <a href="https://glama.ai/mcp/servers/abulhasanlakhani/gigcraft-for-fiverr">Glama</a>
+          <a href="https://github.com/abulhasanlakhani/gigcraft-for-fiverr/blob/main/SECURITY.md">Security Policy</a>
+          <a href="https://github.com/abulhasanlakhani/gigcraft-for-fiverr/blob/main/ROADMAP.md">Roadmap</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
