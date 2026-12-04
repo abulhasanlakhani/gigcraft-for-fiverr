@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GigCraft icon">
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <path d="M20 22h24v6H26v8h14v6H26v8h-6V22z" fill="#38bdf8"/>
+  <circle cx="44" cy="44" r="6" fill="#fbbf24"/>
+</svg>

@@ -1,6 +1,7 @@
 # gigcraft-for-fiverr
 
 [![CI](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/actions/workflows/ci.yml/badge.svg)](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/Website-GitHub%20Pages-0284c7)](https://abulhasanlakhani.github.io/gigcraft-for-fiverr/)
 [![npm version](https://img.shields.io/npm/v/gigcraft-for-fiverr.svg)](https://www.npmjs.com/package/gigcraft-for-fiverr)
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-active-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=gigcraft-for-fiverr)
 [![Glama MCP server](https://glama.ai/mcp/servers/abulhasanlakhani/gigcraft-for-fiverr/badges/score.svg)](https://glama.ai/mcp/servers/abulhasanlakhani/gigcraft-for-fiverr)

@@ -102,6 +102,7 @@ describe("cross-harness manifests & Agent Skills validation", () => {
       ".github/ISSUE_TEMPLATE/feature_request.yml",
       ".github/workflows/ci.yml",
       ".github/workflows/codeql.yml",
+      ".github/workflows/pages.yml",
       ".github/workflows/publish-mcp-registry.yml",
       ".github/workflows/release.yml",
       "AGENTS.md",
