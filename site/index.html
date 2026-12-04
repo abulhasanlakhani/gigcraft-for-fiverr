@@ -215,29 +215,141 @@
       <section id="setup" class="section">
         <div class="container">
           <div class="section-header">
-            <span class="eyebrow">Quick Start</span>
-            <h2>Install in One Command</h2>
+            <span class="eyebrow">Interactive Setup &amp; Prompt Builder</span>
+            <h2>Configure Your AI Client in Seconds</h2>
             <p>
-              Requires <strong>Node.js &ge; 20</strong>. Configure Fiverr's official MCP server, the local <code>gigcraft-for-fiverr</code> companion server,
-              and all 3 Agent Skills together (use <code>--dry-run</code> first to preview without modifying files).
+              Requires <strong>Node.js &ge; 20</strong>. Pick your role, AI assistant, and scope below to generate your exact
+              one-command installer, manual JSON/TOML fallback config, and ready-to-paste starter prompt — 100% locally in your browser.
             </p>
           </div>
 
-          <div class="code-panel">
-            <div class="code-panel-header">
-              <span>Option A — One-Command Setup (Claude, Copilot, Antigravity, Codex)</span>
-              <button type="button" class="copy-btn" data-copy-target="cmd-setup">Copy commands</button>
-            </div>
-            <pre id="cmd-setup"><code># 1. Safe dry-run preview (touches no files)
-npx -y gigcraft-for-fiverr setup --harness all --with-skills --dry-run
+          <div class="builder-card" id="setup-builder">
+            <div class="builder-controls">
+              <div class="builder-field">
+                <span class="builder-label" id="label-role">1. Your Goal</span>
+                <div class="seg-group" role="group" aria-labelledby="label-role" data-builder-group="role">
+                  <button type="button" class="seg-btn is-active" data-builder-value="buyer" aria-pressed="true">
+                    Hire Freelancers (Buyer)
+                  </button>
+                  <button type="button" class="seg-btn" data-builder-value="seller" aria-pressed="false">
+                    Audit &amp; Grow Gigs (Seller)
+                  </button>
+                </div>
+              </div>
 
-# 2. Apply for your preferred AI client (claude | copilot | antigravity | codex | all)
+              <div class="builder-field">
+                <span class="builder-label" id="label-scope">2. Install Scope</span>
+                <div class="seg-group" role="group" aria-labelledby="label-scope" data-builder-group="scope">
+                  <button type="button" class="seg-btn is-active" data-builder-value="workspace" aria-pressed="true">
+                    Workspace (Project)
+                  </button>
+                  <button type="button" class="seg-btn" data-builder-value="global" aria-pressed="false">
+                    Global (All Projects)
+                  </button>
+                </div>
+              </div>
+
+              <div class="builder-field builder-field-full">
+                <span class="builder-label" id="label-client">3. Your AI Assistant</span>
+                <div class="seg-group seg-group-wrap" role="group" aria-labelledby="label-client" data-builder-group="client">
+                  <button type="button" class="seg-btn is-active" data-builder-value="claude" aria-pressed="true">
+                    Claude Code
+                  </button>
+                  <button type="button" class="seg-btn" data-builder-value="antigravity" aria-pressed="false">
+                    Antigravity
+                  </button>
+                  <button type="button" class="seg-btn" data-builder-value="copilot" aria-pressed="false">
+                    GitHub Copilot
+                  </button>
+                  <button type="button" class="seg-btn" data-builder-value="codex" aria-pressed="false">
+                    OpenAI Codex CLI
+                  </button>
+                  <button type="button" class="seg-btn" data-builder-value="claude-desktop" aria-pressed="false">
+                    Claude Desktop
+                  </button>
+                  <button type="button" class="seg-btn" data-builder-value="cursor" aria-pressed="false">
+                    Cursor
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="builder-meta" id="builder-summary" aria-live="polite">
+              <div>
+                <strong>Target files:</strong>
+                <code id="builder-paths">.mcp.json + .claude/skills/*</code>
+              </div>
+              <div id="builder-reload">
+                <strong>After setup:</strong> Run <code>/mcp</code> in Claude Code to verify both servers are connected.
+              </div>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-panel-header">
+                <span id="builder-cli-label">Step A — One-Command Installer (Claude Code · Workspace)</span>
+                <button type="button" class="copy-btn" data-copy-target="cmd-setup">Copy commands</button>
+              </div>
+              <pre id="cmd-setup"><code># 1. Safe dry-run preview (touches no files)
+npx -y gigcraft-for-fiverr setup --harness claude --scope workspace --with-skills --dry-run
+
+# 2. Apply MCP servers + all 3 bundled Agent Skills
 npx -y gigcraft-for-fiverr setup --harness claude --scope workspace --with-skills</code></pre>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-panel-header">
+                <span id="builder-config-label">Step B — Manual MCP Config Fallback (.mcp.json · JSON)</span>
+                <button type="button" class="copy-btn" data-copy-target="builder-config-output">Copy config</button>
+              </div>
+              <pre id="builder-config-output"><code>{
+  "mcpServers": {
+    "fiverr": {
+      "type": "http",
+      "url": "https://mcp.fiverr.com/mcp"
+    },
+    "gigcraft-for-fiverr": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "gigcraft-for-fiverr",
+        "serve"
+      ]
+    }
+  }
+}</code></pre>
+            </div>
+
+            <div class="builder-prompt-card">
+              <div class="builder-prompt-top">
+                <div>
+                  <span class="builder-label" id="label-preset">Step C — Ready-to-Paste Starter Prompt</span>
+                  <div class="seg-group seg-group-sm" role="group" aria-labelledby="label-preset" data-builder-group="preset">
+                    <button
+                      type="button"
+                      class="seg-btn is-active"
+                      id="preset-btn-0"
+                      data-builder-value="0"
+                      aria-pressed="true"
+                    >
+                      Source &amp; Score Talent
+                    </button>
+                    <button type="button" class="seg-btn" id="preset-btn-1" data-builder-value="1" aria-pressed="false">
+                      Repo / Spec &rarr; Fiverr Brief
+                    </button>
+                  </div>
+                </div>
+                <button type="button" class="copy-btn" data-copy-target="builder-prompt-output">Copy prompt</button>
+              </div>
+              <p id="builder-prompt-output" class="prompt-text">
+                Find me 5 vetted Next.js + Stripe developers on Fiverr under $600 who can deliver within 7 days and speak English. Check their recent reviews for red flags, score them deterministically with quality weighted highest, save the top 3 to a shortlist called stripe-checkout-v1, and export a Markdown comparison table.
+              </p>
+            </div>
           </div>
 
-          <div class="code-panel">
+          <div class="code-panel inspector-panel">
             <div class="code-panel-header">
-              <span>Option B — 30-Second Browser Test Drive via Official MCP Inspector</span>
+              <span>Zero-Config Developer Test Drive — Official MCP Inspector UI</span>
               <button type="button" class="copy-btn" data-copy-target="cmd-inspector">Copy command</button>
             </div>
             <pre id="cmd-inspector"><code>npx @modelcontextprotocol/inspector npx -y gigcraft-for-fiverr serve</code></pre>

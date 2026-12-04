@@ -2,7 +2,7 @@
 
 > **Disclaimer:** `gigcraft-for-fiverr` is an **unofficial, independent** open-source toolkit and is **not affiliated with, endorsed by, or sponsored by Fiverr International Ltd.** Every current and planned feature strictly adheres to [`rules/AGENTS.md`](./rules/AGENTS.md) and [`AGENTS.md`](./AGENTS.md): zero scraping, zero outbound requests to `fiverr.com`, bounded single-session schemas (no bulk harvesting), zero competitor copy plagiarism, and zero third-party PII persistence.
 
-Live tracking on GitHub: **[Milestones](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/milestones)** · **[Epics (`type: epic`)](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/issues?q=is%3Aissue+is%3Aopen+label%3A%22type%3A+epic%22)** · **[All Open Issues](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/issues)**
+Live tracking on GitHub: **[Project Board (#3)](https://github.com/users/abulhasanlakhani/projects/3)** · **[Milestones](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/milestones)** · **[Releases](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/releases)** · **[Epics (`type: epic`)](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/issues?q=is%3Aissue+is%3Aopen+label%3A%22type%3A+epic%22)** · **[All Open Issues](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/issues)**
 
 ---
 
@@ -10,7 +10,7 @@ Live tracking on GitHub: **[Milestones](https://github.com/abulhasanlakhani/gigc
 
 ```mermaid
 flowchart LR
-  M1["Milestone 1 (Immediate): GitHub Pages Hub (#19)"] --> M2A["Milestone 2 (v0.3.0): Core & Registry 5/5 (#24)"]
+  M1["Milestone 1 (v0.2.1): GitHub Pages Hub (#19)"] --> M2A["Milestone 2 (v0.3.0): Core & Registry 5/5 (#24)"]
   M2A --> M2B["Milestone 2 (v0.3.0): Seller Growth Suite (#31)"]
   M2B --> M3["Milestone 3 (v0.4.0): MCP Apps Visual UI (#35)"]
   M3 --> M4["Milestone 4 (v0.5.0): Storage & Ecosystem Seams (#39)"]
@@ -24,14 +24,15 @@ flowchart LR
 
 ---
 
-## Tier 0 (Immediate) — GitHub Pages Interactive Hub & Shareable Docs
+## Tier 0 (`v0.2.1`) — GitHub Pages Interactive Hub, Explainer Videos & Docs
 * **Parent Epic:** [#19](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/issues/19)
-* **Milestone:** [GitHub Pages Hub (Immediate)](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/milestone/1)
+* **Milestone:** [v0.2.1 — GitHub Pages Interactive Hub](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/milestone/1)
 
 | Issue | Priority | Effort | Audience | Summary |
 | :--- | :---: | :---: | :---: | :--- |
-| [#16](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/issues/16) | **`P0`** | `M` | Buyer & Seller | Launch static GitHub Pages site (`abulhasanlakhani.github.io/gigcraft-for-fiverr`) with dedicated Buyer vs. Seller tracks & automated GitHub Actions deploy |
+| [#16](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/issues/16) | **`P0`** | `M` | Buyer & Seller | ✅ Launch static GitHub Pages site (`abulhasanlakhani.github.io/gigcraft-for-fiverr`) with dedicated Buyer vs. Seller tracks & automated GitHub Actions deploy |
 | [#17](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/issues/17) | **`P1`** | `S` | Buyer & Seller | Add 100% browser-local **Interactive Setup & Prompt Builder** across Claude, Copilot, Antigravity, Codex, and Cursor |
+| [#42](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/issues/42) | **`P1`** | `L` | Buyer & Seller | Produce 3 animated explainer & demo videos (Hero + Buyer + Seller) with neural voiceover, SFX & synced WebVTT captions |
 | [#18](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/issues/18) | **`P2`** | `S` | Growth | Add synthetic visual report walkthroughs, OpenGraph social preview card, `sitemap.xml`, and `llms.txt` |
 
 ---
