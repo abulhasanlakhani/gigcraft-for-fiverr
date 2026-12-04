@@ -1,6 +1,14 @@
 node_modules/
 dist/
 coverage/
+video/node_modules/
+video/out/
+video/.cache/
+video/src/generated/audio/
+site/media/*.mp4
+site/media/*.webm
+site/media/*.png
+site/media/*.webp
 .env
 .env.*
 *.log

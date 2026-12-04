@@ -1,0 +1,119 @@
+{
+  "hero-explainer": {
+    "slug": "hero-explainer",
+    "compositionId": "HeroExplainer",
+    "fps": 60,
+    "durationInFrames": 3510,
+    "durationMs": 58500,
+    "scenes": [
+      {
+        "id": "problem",
+        "startFrame": 0,
+        "durationInFrames": 790,
+        "startMs": 0,
+        "durationMs": 13167,
+        "voiceOffsetMs": 420,
+        "voiceDurationMs": 12120
+      },
+      {
+        "id": "architecture",
+        "startFrame": 790,
+        "durationInFrames": 1010,
+        "startMs": 13167,
+        "durationMs": 16833,
+        "voiceOffsetMs": 13527,
+        "voiceDurationMs": 15840
+      },
+      {
+        "id": "highlights",
+        "startFrame": 1800,
+        "durationInFrames": 860,
+        "startMs": 30000,
+        "durationMs": 14333,
+        "voiceOffsetMs": 30360,
+        "voiceDurationMs": 13344
+      },
+      {
+        "id": "setup",
+        "startFrame": 2660,
+        "durationInFrames": 850,
+        "startMs": 44333,
+        "durationMs": 14167,
+        "voiceOffsetMs": 44693,
+        "voiceDurationMs": 12744
+      }
+    ]
+  },
+  "buyer-deep-dive": {
+    "slug": "buyer-deep-dive",
+    "compositionId": "BuyerDeepDive",
+    "fps": 60,
+    "durationInFrames": 2004,
+    "durationMs": 33400,
+    "scenes": [
+      {
+        "id": "buyer-score",
+        "startFrame": 0,
+        "durationInFrames": 760,
+        "startMs": 0,
+        "durationMs": 12667,
+        "voiceOffsetMs": 360,
+        "voiceDurationMs": 11784
+      },
+      {
+        "id": "buyer-flags",
+        "startFrame": 760,
+        "durationInFrames": 600,
+        "startMs": 12667,
+        "durationMs": 10000,
+        "voiceOffsetMs": 12987,
+        "voiceDurationMs": 9144
+      },
+      {
+        "id": "buyer-export",
+        "startFrame": 1360,
+        "durationInFrames": 644,
+        "startMs": 22667,
+        "durationMs": 10733,
+        "voiceOffsetMs": 22987,
+        "voiceDurationMs": 9480
+      }
+    ]
+  },
+  "seller-deep-dive": {
+    "slug": "seller-deep-dive",
+    "compositionId": "SellerDeepDive",
+    "fps": 60,
+    "durationInFrames": 2062,
+    "durationMs": 34367,
+    "scenes": [
+      {
+        "id": "seller-probe",
+        "startFrame": 0,
+        "durationInFrames": 684,
+        "startMs": 0,
+        "durationMs": 11400,
+        "voiceOffsetMs": 360,
+        "voiceDurationMs": 10512
+      },
+      {
+        "id": "seller-quartiles",
+        "startFrame": 684,
+        "durationInFrames": 742,
+        "startMs": 11400,
+        "durationMs": 12367,
+        "voiceOffsetMs": 11720,
+        "voiceDurationMs": 11520
+      },
+      {
+        "id": "seller-diff",
+        "startFrame": 1426,
+        "durationInFrames": 636,
+        "startMs": 23767,
+        "durationMs": 10600,
+        "voiceOffsetMs": 24087,
+        "voiceDurationMs": 9360
+      }
+    ]
+  }
+}

@@ -22,6 +22,40 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Fetch and verify release media assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RELEASE_TAG="$(node -p "require('./site/media/manifest.json').releaseTag")"
+          echo "Downloading self-hosted media assets from release tag: ${RELEASE_TAG}"
+          gh release download "${RELEASE_TAG}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --dir ./site/media \
+            --pattern "*.mp4" \
+            --pattern "*.webm" \
+            --pattern "*-poster.webp" \
+            --clobber
+
+          node -e '
+            const crypto = require("node:crypto");
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const manifest = JSON.parse(fs.readFileSync("./site/media/manifest.json", "utf8"));
+            for (const video of manifest.videos) {
+              for (const [kind, asset] of Object.entries(video.assets)) {
+                const fullPath = path.join("./site/media", asset.filename);
+                if (!fs.existsSync(fullPath)) {
+                  throw new Error(`Missing media asset (${kind}): ${fullPath}`);
+                }
+                const actualHash = crypto.createHash("sha256").update(fs.readFileSync(fullPath)).digest("hex");
+                if (actualHash !== asset.sha256) {
+                  throw new Error(`SHA-256 mismatch for ${asset.filename}: expected ${asset.sha256}, got ${actualHash}`);
+                }
+              }
+            }
+            console.log(`Verified SHA-256 checksums for all ${manifest.videos.length * 4} media assets.`);
+          '
+
       - name: Setup Pages
         uses: actions/configure-pages@v6
 

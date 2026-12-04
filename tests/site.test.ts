@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -6,7 +7,13 @@ import { runHarnessSetup } from "../src/setup/harness-setup.js";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
-describe("GitHub Pages static site & Interactive Builder (Issues #16 & #17)", () => {
+function parseVttTimeMs(ts: string): number {
+  const m = /^(\d{2}):(\d{2}):(\d{2})\.(\d{3})$/.exec(ts.trim());
+  if (!m) throw new Error(`Invalid WebVTT timestamp: ${ts}`);
+  return Number(m[1]) * 3_600_000 + Number(m[2]) * 60_000 + Number(m[3]) * 1000 + Number(m[4]);
+}
+
+describe("GitHub Pages static site, Interactive Builder & Explainer Videos (Issues #16, #17 & #42)", () => {
   it("ships required static assets, Pages workflow, and keeps npm/Docker lean", async () => {
     const requiredSiteFiles = [
       "site/index.html",
@@ -24,10 +31,20 @@ describe("GitHub Pages static site & Interactive Builder (Issues #16 & #17)", ()
     const pkgRaw = await fs.readFile(path.join(ROOT, "package.json"), "utf8");
     const pkg = JSON.parse(pkgRaw) as { files: string[]; homepage: string };
     expect(pkg.files).not.toContain("site");
+    expect(pkg.files).not.toContain("video");
     expect(pkg.homepage).toBe("https://abulhasanlakhani.github.io/gigcraft-for-fiverr/");
 
-    const dockerignore = await fs.readFile(path.join(ROOT, ".dockerignore"), "utf8");
-    expect(dockerignore.split(/\r?\n/)).toContain("site");
+    const dockerignore = (await fs.readFile(path.join(ROOT, ".dockerignore"), "utf8")).split(
+      /\r?\n/,
+    );
+    expect(dockerignore).toContain("site");
+    expect(dockerignore).toContain("video");
+
+    const gitignore = await fs.readFile(path.join(ROOT, ".gitignore"), "utf8");
+    expect(gitignore).toContain("video/node_modules/");
+    expect(gitignore).toContain("video/out/");
+    expect(gitignore).toContain("site/media/*.mp4");
+    expect(gitignore).toContain("site/media/*.webm");
   });
 
   it("enforces strict CSP, non-affiliation disclaimer, Buyer/Seller tracks, and valid copy targets", async () => {
@@ -142,5 +159,109 @@ describe("GitHub Pages static site & Interactive Builder (Issues #16 & #17)", ()
     } finally {
       await fs.rm(tmpDir, { recursive: true, force: true });
     }
+  });
+
+  it("embeds self-hosted 1080p 60fps videos with WebVTT captions, -16 LUFS manifest, and release tag guards", async () => {
+    const html = await fs.readFile(path.join(ROOT, "site", "index.html"), "utf8");
+
+    // Self-hosted media CSP with zero YouTube/Vimeo embeds
+    expect(html).toContain("media-src 'self'");
+    expect(html).not.toMatch(/youtube\.com|youtu\.be|vimeo\.com|<iframe/i);
+
+    const slugs = ["hero-explainer", "buyer-deep-dive", "seller-deep-dive"] as const;
+    for (const slug of slugs) {
+      expect(html).toContain(`./media/${slug}.webm`);
+      expect(html).toContain(`./media/${slug}.mp4`);
+      expect(html).toContain(`./media/${slug}-poster.webp`);
+      expect(html).toContain(`./media/${slug}.vtt`);
+
+      const vttPath = path.join(ROOT, "site", "media", `${slug}.vtt`);
+      const vttRaw = await fs.readFile(vttPath, "utf8");
+      expect(vttRaw.startsWith("WEBVTT\n")).toBe(true);
+
+      const cueTimings = [
+        ...vttRaw.matchAll(/(\d{2}:\d{2}:\d{2}\.\d{3})\s+-->\s+(\d{2}:\d{2}:\d{2}\.\d{3})/g),
+      ];
+      expect(cueTimings.length).toBeGreaterThanOrEqual(6);
+
+      let prevEnd = 0;
+      for (const cue of cueTimings) {
+        const start = parseVttTimeMs(cue[1]!);
+        const end = parseVttTimeMs(cue[2]!);
+        expect(end).toBeGreaterThan(start);
+        expect(start).toBeGreaterThanOrEqual(prevEnd);
+        prevEnd = end;
+      }
+    }
+
+    // Verify Buyer & Seller deep-dives are embedded inside their respective track cards
+    const buyerSection = html.slice(
+      html.indexOf('id="buyer-track"'),
+      html.indexOf('id="seller-track"'),
+    );
+    const sellerSection = html.slice(
+      html.indexOf('id="seller-track"'),
+      html.indexOf('id="architecture"'),
+    );
+    expect(buyerSection).toContain("./media/buyer-deep-dive.mp4");
+    expect(sellerSection).toContain("./media/seller-deep-dive.mp4");
+
+    // Verify media manifest SHA-256 integrity, 1080p 60fps geometry, and -16 LUFS loudness
+    const manifestRaw = await fs.readFile(
+      path.join(ROOT, "site", "media", "manifest.json"),
+      "utf8",
+    );
+    const manifest = JSON.parse(manifestRaw) as {
+      releaseTag: string;
+      targetLoudnessLufs: number;
+      videos: Array<{
+        slug: string;
+        width: number;
+        height: number;
+        fps: number;
+        integratedLoudnessLufs: number;
+        assets: Record<
+          "mp4" | "webm" | "poster" | "captions",
+          { filename: string; sha256: string; bytes: number }
+        >;
+      }>;
+    };
+
+    expect(manifest.releaseTag).toBe("site-media-v1");
+    expect(manifest.releaseTag).not.toMatch(/^v\d+\.\d+\.\d+/);
+    expect(manifest.targetLoudnessLufs).toBe(-16);
+    expect(manifest.videos).toHaveLength(3);
+
+    for (const vid of manifest.videos) {
+      expect(vid.width).toBe(1920);
+      expect(vid.height).toBe(1080);
+      expect(vid.fps).toBe(60);
+      expect(Math.abs(vid.integratedLoudnessLufs - -16)).toBeLessThanOrEqual(0.8);
+
+      for (const asset of Object.values(vid.assets)) {
+        expect(asset.sha256).toMatch(/^[a-f0-9]{64}$/);
+        expect(asset.bytes).toBeGreaterThan(100);
+      }
+
+      // Committed .vtt file must match manifest SHA-256
+      const diskVtt = await fs.readFile(
+        path.join(ROOT, "site", "media", vid.assets.captions.filename),
+      );
+      const actualVttSha = crypto.createHash("sha256").update(diskVtt).digest("hex");
+      expect(actualVttSha).toBe(vid.assets.captions.sha256);
+    }
+
+    // Verify workflow guards against non-package media release tags
+    const pagesYml = await fs.readFile(path.join(ROOT, ".github/workflows/pages.yml"), "utf8");
+    const releaseYml = await fs.readFile(path.join(ROOT, ".github/workflows/release.yml"), "utf8");
+    const registryYml = await fs.readFile(
+      path.join(ROOT, ".github/workflows/publish-mcp-registry.yml"),
+      "utf8",
+    );
+
+    expect(pagesYml).toContain("gh release download");
+    expect(pagesYml).toContain("manifest.json");
+    expect(releaseYml).toContain("!startsWith(github.ref_name, 'site-media-')");
+    expect(registryYml).toContain("!startsWith(github.ref_name, 'site-media-')");
   });
 });
