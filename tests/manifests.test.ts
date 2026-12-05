@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { SERVER_VERSION } from "../src/server/mcp-server.js";
 import { OFFICIAL_FIVERR_MCP_URL } from "../src/setup/harness-setup.js";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -30,6 +31,7 @@ describe("cross-harness manifests & Agent Skills validation", () => {
 
     const claudePlugin = await readJson<{
       name: string;
+      version: string;
       skills: string;
       mcpServers: string;
     }>(".claude-plugin/plugin.json");
@@ -56,6 +58,13 @@ describe("cross-harness manifests & Agent Skills validation", () => {
     expect(serverJson.packages[0]?.identifier).toBe(pkgJson.name);
     expect(serverJson.packages[0]?.version).toBe(pkgJson.version);
     expect(serverJson.packages[0]?.registryBaseUrl).toBe("https://registry.npmjs.org");
+
+    // Keep all plugin manifests, runtime MCP SERVER_VERSION, and site brand tag synchronized
+    expect(pluginJson.version).toBe(pkgJson.version);
+    expect(claudePlugin.version).toBe(pkgJson.version);
+    expect(SERVER_VERSION).toBe(pkgJson.version);
+    const siteHtml = await fs.readFile(path.join(ROOT, "site", "index.html"), "utf8");
+    expect(siteHtml).toContain(`<span class="brand-tag">v${pkgJson.version} · MIT</span>`);
 
     const rules = await fs.readFile(path.join(ROOT, "rules", "AGENTS.md"), "utf8");
     expect(rules).toContain("https://mcp.fiverr.com/mcp");

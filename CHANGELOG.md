@@ -4,6 +4,18 @@ All notable changes to **gigcraft-for-fiverr** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-06
+
+### Added
+- **GitHub Pages Interactive Hub (`site/`, `.github/workflows/pages.yml`):** Launched static landing page at `https://abulhasanlakhani.github.io/gigcraft-for-fiverr/` with dedicated Buyer and Seller tracks, strict `default-src 'none'` Content-Security-Policy, and zero external scripts, fonts, or trackers (`#16`).
+- **100% Browser-Local Setup & Prompt Builder (`site/app.js`):** Interactive configurator generating one-command CLI installers, manual JSON/TOML configs, and starter prompts across Claude Code, Claude Desktop, GitHub Copilot, Antigravity, OpenAI Codex CLI, and Cursor (`#17`).
+- **Animated Product & Track Walkthrough Videos (`video/`, `site/media/`):** Isolated Remotion 1080p 60fps studio (excluded from npm tarball and Docker image) rendering Hero, Buyer, and Seller walkthroughs with neural voiceover, `-16 LUFS` broadcast loudness mastering, BT.709 TV-range hardware-decoder compatibility, synced WebVTT captions, and SHA-256-verified release asset fetching (`#42`).
+- **Synthetic Sample Report Walkthroughs, Social Card & AI Discovery (`site/og-card.png`, `site/robots.txt`, `site/sitemap.xml`, `site/llms.txt`):** Added 100% synthetic Buyer Candidate Comparison Matrix and Seller AI-Discoverability & Tier Pricing Quartile walkthroughs, `1200x630` OpenGraph/Twitter preview card, XML sitemap, and `llms.txt` (`#18`).
+- **Repository Guardrails & Public Roadmap (`AGENTS.md`, `ROADMAP.md`):** Documented mandatory Fiverr ToS, anti-plagiarism, anti-harvesting, and defense-in-depth sanitization rules alongside the milestone roadmap (`#40`).
+
+### Fixed
+- **Release Workflow Tag Guards (`release.yml`, `publish-mcp-registry.yml`):** Added explicit semver and `!startsWith(github.ref_name, 'site-media-')` guards so non-package media asset tags never trigger npm or Official MCP Registry publishing.
+
 ## [0.2.0] - 2026-12-02
 
 ### Added

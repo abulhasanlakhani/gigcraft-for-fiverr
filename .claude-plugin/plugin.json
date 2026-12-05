@@ -1,6 +1,6 @@
 {
   "name": "gigcraft-for-fiverr",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Unofficial cross-harness Agent Skills and Companion MCP Server paired with Fiverr's official MCP server for buyer sourcing/vetting and seller AI-discoverability audits.",
   "author": {
     "name": "Abul Hasan Lakhani",
