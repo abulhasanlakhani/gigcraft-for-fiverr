@@ -13,10 +13,15 @@ const TIMINGS_PATH = path.join(VIDEO_ROOT, "src", "generated", "timings.json");
 const FPS = 60;
 const SAMPLE_RATE = 48_000;
 const VOICE_NAME = "en-US-AndrewNeural";
+const SPEECH_RATE = 1.0;
+const SENTENCE_PAUSE_MS = 650;
+const CHAPTER_LEAD_IN_MS = 550;
+const CHAPTER_TAIL_OUT_MS = 900;
+const FINAL_TAIL_OUT_MS = 1150;
 
 interface SceneScript {
   id: string;
-  spokenText: string;
+  sentences: string[];
   leadInMs: number;
   tailOutMs: number;
   sfxEvents: Array<{
@@ -40,52 +45,61 @@ const VIDEO_SPECS: VideoScriptSpec[] = [
     scenes: [
       {
         id: "problem",
-        spokenText:
-          "Hiring on Fiverr through AI chat, or wondering if AI assistants even surface your gigs, usually feels like guesswork. Raw search replies lack deterministic math, red-flag checks, or persistent memory.",
-        leadInMs: 420,
-        tailOutMs: 620,
+        sentences: [
+          "Hiring on Fiverr through AI chat, or wondering whether AI assistants even surface your gigs, often feels like guesswork.",
+          "Raw chat replies have no repeatable scoring math, no red-flag checks, and no memory between sessions.",
+        ],
+        leadInMs: CHAPTER_LEAD_IN_MS,
+        tailOutMs: CHAPTER_TAIL_OUT_MS,
         sfxEvents: [
           { offsetSec: 0.08, kind: "whoosh" },
-          { offsetSec: 2.2, kind: "tick_burst" },
-          { offsetSec: 7.4, kind: "shield" },
+          { offsetSec: 2.5, kind: "tick_burst" },
+          { offsetSec: 8.6, kind: "shield" },
         ],
       },
       {
         id: "architecture",
-        spokenText:
-          "GigCraft for Fiverr solves both with an open-source two-server companion architecture. Your AI client queries Fiverr's official remote MCP directly, while GigCraft runs locally over stdio to sanitize untrusted text, compute exact scores, and store data privately.",
-        leadInMs: 360,
-        tailOutMs: 620,
+        sentences: [
+          "GigCraft for Fiverr solves both with an open-source, two-server companion design.",
+          "Your AI assistant queries Fiverr's official remote M C P server directly for live listings.",
+          "Alongside it, GigCraft runs locally over standard I O to sanitize untrusted text, compute exact scores, and save your data privately.",
+        ],
+        leadInMs: CHAPTER_LEAD_IN_MS,
+        tailOutMs: CHAPTER_TAIL_OUT_MS,
         sfxEvents: [
-          { offsetSec: 0.05, kind: "whoosh" },
-          { offsetSec: 3.1, kind: "tick_burst" },
-          { offsetSec: 8.8, kind: "shield" },
-          { offsetSec: 12.6, kind: "chime" },
+          { offsetSec: 0.06, kind: "whoosh" },
+          { offsetSec: 3.6, kind: "tick_burst" },
+          { offsetSec: 10.8, kind: "shield" },
+          { offsetSec: 16.0, kind: "chime" },
         ],
       },
       {
         id: "highlights",
-        spokenText:
-          "Buyers rank vetted talent from zero to one hundred, catch budget or delivery red flags, and export clean shortlists. Sellers probe top-five AI search results, benchmark tier pricing quartiles, and diff rank gains over time.",
-        leadInMs: 360,
-        tailOutMs: 620,
+        sentences: [
+          "Buyers rank vetted freelancers from zero to one hundred, catch budget or delivery red flags, and export clean shortlists.",
+          "Sellers test top-five AI search visibility, benchmark package pricing quartiles, and compare rank gains over time.",
+        ],
+        leadInMs: CHAPTER_LEAD_IN_MS,
+        tailOutMs: CHAPTER_TAIL_OUT_MS,
         sfxEvents: [
-          { offsetSec: 0.05, kind: "whoosh" },
-          { offsetSec: 2.4, kind: "tick_burst" },
-          { offsetSec: 8.6, kind: "tick_burst" },
-          { offsetSec: 13.0, kind: "chime" },
+          { offsetSec: 0.06, kind: "whoosh" },
+          { offsetSec: 2.8, kind: "tick_burst" },
+          { offsetSec: 9.8, kind: "tick_burst" },
+          { offsetSec: 15.0, kind: "chime" },
         ],
       },
       {
         id: "setup",
-        spokenText:
-          "Setup takes one command with Node twenty, with zero API keys or login required. Choose Claude, Copilot, Antigravity, Codex, or Cursor in the interactive builder below and start in seconds.",
-        leadInMs: 360,
-        tailOutMs: 1050,
+        sentences: [
+          "Setup takes a single command with Node dot J S twenty, with zero A P I keys or login required.",
+          "Choose Claude, Copilot, Antigravity, Codex, or Cursor in the interactive builder below, and get started in seconds.",
+        ],
+        leadInMs: CHAPTER_LEAD_IN_MS,
+        tailOutMs: FINAL_TAIL_OUT_MS,
         sfxEvents: [
-          { offsetSec: 0.05, kind: "whoosh" },
-          { offsetSec: 2.6, kind: "tick_burst" },
-          { offsetSec: 7.8, kind: "chime" },
+          { offsetSec: 0.06, kind: "whoosh" },
+          { offsetSec: 3.0, kind: "tick_burst" },
+          { offsetSec: 10.2, kind: "chime" },
         ],
       },
     ],
@@ -97,38 +111,44 @@ const VIDEO_SPECS: VideoScriptSpec[] = [
     scenes: [
       {
         id: "buyer-score",
-        spokenText:
-          "Ask your AI assistant for vetted Next.js and Stripe developers under six hundred dollars within seven days. GigCraft's score candidates tool ranks sellers zero to one hundred across six transparent weights.",
-        leadInMs: 360,
-        tailOutMs: 520,
+        sentences: [
+          "Ask your AI assistant for vetted Next dot J S and Stripe specialists under six hundred dollars, delivered within seven days.",
+          "GigCraft's candidate scoring tool ranks every seller from zero to one hundred across six transparent weights.",
+        ],
+        leadInMs: CHAPTER_LEAD_IN_MS,
+        tailOutMs: CHAPTER_TAIL_OUT_MS,
         sfxEvents: [
           { offsetSec: 0.06, kind: "whoosh" },
-          { offsetSec: 2.5, kind: "tick_burst" },
-          { offsetSec: 7.2, kind: "chime" },
+          { offsetSec: 2.8, kind: "tick_burst" },
+          { offsetSec: 9.2, kind: "chime" },
         ],
       },
       {
         id: "buyer-flags",
-        spokenText:
-          "Over-budget or slow-delivery quotes get flagged automatically, while untrusted marketplace text is sanitized so prompt-injection attempts never sway numeric scores.",
-        leadInMs: 320,
-        tailOutMs: 520,
+        sentences: [
+          "Quotes that exceed your budget or delivery window are flagged automatically.",
+          "Every marketplace bio and note is also sanitized, so prompt-injection text can never manipulate numeric scores.",
+        ],
+        leadInMs: CHAPTER_LEAD_IN_MS,
+        tailOutMs: CHAPTER_TAIL_OUT_MS,
         sfxEvents: [
-          { offsetSec: 0.05, kind: "whoosh" },
-          { offsetSec: 1.9, kind: "shield" },
-          { offsetSec: 5.8, kind: "chime" },
+          { offsetSec: 0.06, kind: "whoosh" },
+          { offsetSec: 2.2, kind: "shield" },
+          { offsetSec: 7.4, kind: "chime" },
         ],
       },
       {
         id: "buyer-export",
-        spokenText:
-          "Save top picks like alex nextJS to a persistent local shortlist, track contacted status, and export formula-safe Markdown or CSV tables ready for your team.",
-        leadInMs: 320,
-        tailOutMs: 920,
+        sentences: [
+          "Save top-ranked sellers to a persistent local shortlist and track who you have contacted.",
+          "When you are ready, export formula-safe Markdown or C S V tables straight for your team.",
+        ],
+        leadInMs: CHAPTER_LEAD_IN_MS,
+        tailOutMs: FINAL_TAIL_OUT_MS,
         sfxEvents: [
-          { offsetSec: 0.05, kind: "whoosh" },
-          { offsetSec: 2.2, kind: "tick_burst" },
-          { offsetSec: 6.4, kind: "chime" },
+          { offsetSec: 0.06, kind: "whoosh" },
+          { offsetSec: 2.5, kind: "tick_burst" },
+          { offsetSec: 8.2, kind: "chime" },
         ],
       },
     ],
@@ -140,38 +160,44 @@ const VIDEO_SPECS: VideoScriptSpec[] = [
     scenes: [
       {
         id: "seller-probe",
-        spokenText:
-          "Fiverr's AI search returns at most five sellers per buyer prompt. GigCraft probes real buyer queries in reverse so nordic SaaS sees exact top-five AI visibility immediately.",
-        leadInMs: 360,
-        tailOutMs: 520,
+        sentences: [
+          "Fiverr's AI search returns at most five sellers for any buyer prompt.",
+          "GigCraft runs real buyer queries in reverse, showing whether your profile lands inside that top-five window.",
+        ],
+        leadInMs: CHAPTER_LEAD_IN_MS,
+        tailOutMs: CHAPTER_TAIL_OUT_MS,
         sfxEvents: [
           { offsetSec: 0.06, kind: "whoosh" },
-          { offsetSec: 2.3, kind: "tick_burst" },
-          { offsetSec: 6.8, kind: "chime" },
+          { offsetSec: 2.5, kind: "tick_burst" },
+          { offsetSec: 8.4, kind: "chime" },
         ],
       },
       {
         id: "seller-quartiles",
-        spokenText:
-          "Next, analyze pricing benchmarks computes twenty-fifth, median, seventy-fifth, and ninetieth percentile bars across Basic, Standard, and Premium tiers so you anchor packages with data.",
-        leadInMs: 320,
-        tailOutMs: 520,
+        sentences: [
+          "Next, the pricing benchmark tool calculates twenty-fifth, median, seventy-fifth, and ninetieth percentile bars across Basic, Standard, and Premium tiers.",
+          "You can anchor every package price with real market data instead of guessing.",
+        ],
+        leadInMs: CHAPTER_LEAD_IN_MS,
+        tailOutMs: CHAPTER_TAIL_OUT_MS,
         sfxEvents: [
-          { offsetSec: 0.05, kind: "whoosh" },
-          { offsetSec: 2.4, kind: "tick_burst" },
-          { offsetSec: 7.4, kind: "chime" },
+          { offsetSec: 0.06, kind: "whoosh" },
+          { offsetSec: 2.8, kind: "tick_burst" },
+          { offsetSec: 9.8, kind: "chime" },
         ],
       },
       {
         id: "seller-diff",
-        spokenText:
-          "After refining your gig on Fiverr, diff audit snapshots verifies measurable progress, tracking rank climbs from number four to number two alongside review growth.",
-        leadInMs: 320,
-        tailOutMs: 920,
+        sentences: [
+          "After refining your gig on Fiverr, snapshot comparison verifies what actually improved.",
+          "Track rank climbs from number four to number two alongside review growth over time.",
+        ],
+        leadInMs: CHAPTER_LEAD_IN_MS,
+        tailOutMs: FINAL_TAIL_OUT_MS,
         sfxEvents: [
-          { offsetSec: 0.05, kind: "whoosh" },
-          { offsetSec: 2.1, kind: "tick_burst" },
-          { offsetSec: 6.2, kind: "chime" },
+          { offsetSec: 0.06, kind: "whoosh" },
+          { offsetSec: 2.4, kind: "tick_burst" },
+          { offsetSec: 7.8, kind: "chime" },
         ],
       },
     ],
@@ -214,19 +240,61 @@ export interface VideoTimingManifest {
   scenes: SceneTiming[];
 }
 
-function polishCaptionPhrase(raw: string): string {
-  return raw
-    .replace(/\bscore candidates\b/gi, "score_candidates")
-    .replace(/\banalyze pricing benchmarks\b/gi, "analyze_pricing_benchmarks")
-    .replace(/\bdiff audit snapshots\b/gi, "diff_audit_snapshots")
-    .replace(/\balex nextJS\b/gi, "@alex_nextjs")
-    .replace(/\bnordic SaaS\b/gi, "@nordic_saas")
-    .replace(/\bstdio\b/gi, "stdio")
-    .replace(/\bNode twenty\b/gi, "Node.js 20+")
-    .replace(/\bsix hundred dollars\b/gi, "$600")
-    .replace(/\bseven days\b/gi, "7 days")
-    .replace(/\bzero to one hundred\b/gi, "0–100")
-    .replace(/\bnumber four to number two\b/gi, "#4 → #2");
+const TOKEN_MERGES: Array<{ pattern: string[]; replacement: string }> = [
+  { pattern: ["m", "c", "p"], replacement: "MCP" },
+  { pattern: ["standard", "i", "o"], replacement: "standard I/O" },
+  { pattern: ["node", "dot", "j", "s", "twenty"], replacement: "Node.js 20" },
+  { pattern: ["node", "dot", "j", "s"], replacement: "Node.js" },
+  { pattern: ["next", "dot", "j", "s"], replacement: "Next.js" },
+  { pattern: ["a", "p", "i"], replacement: "API" },
+  { pattern: ["c", "s", "v"], replacement: "CSV" },
+  { pattern: ["six", "hundred", "dollars"], replacement: "$600" },
+  { pattern: ["seven", "days"], replacement: "7 days" },
+  { pattern: ["zero", "to", "one", "hundred"], replacement: "0–100" },
+  { pattern: ["number", "four", "to", "number", "two"], replacement: "#4 → #2" },
+];
+
+function stripTokenPunct(s: string): { core: string; trailing: string } {
+  const m = /^(.*?)([.,!?;:]*)$/.exec(s.trim());
+  if (!m) return { core: s.toLowerCase(), trailing: "" };
+  return { core: m[1]!.toLowerCase(), trailing: m[2]! };
+}
+
+function collapseDisplayTokens(words: WordToken[]): WordToken[] {
+  const out: WordToken[] = [];
+  let i = 0;
+  while (i < words.length) {
+    let matched = false;
+    for (const rule of TOKEN_MERGES) {
+      if (i + rule.pattern.length > words.length) continue;
+      let ok = true;
+      for (let k = 0; k < rule.pattern.length; k++) {
+        const { core } = stripTokenPunct(words[i + k]!.text);
+        if (core !== rule.pattern[k]) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok) {
+        const first = words[i]!;
+        const last = words[i + rule.pattern.length - 1]!;
+        const { trailing } = stripTokenPunct(last.text);
+        out.push({
+          text: `${rule.replacement}${trailing}`,
+          startMs: first.startMs,
+          endMs: last.endMs,
+        });
+        i += rule.pattern.length;
+        matched = true;
+        break;
+      }
+    }
+    if (!matched) {
+      out.push(words[i]!);
+      i++;
+    }
+  }
+  return out;
 }
 
 function formatVttTimestamp(ms: number): string {
@@ -240,15 +308,19 @@ function formatVttTimestamp(ms: number): string {
   ).padStart(2, "0")}.${String(millis).padStart(3, "0")}`;
 }
 
-function buildWebVtt(words: WordToken[], totalDurationMs: number): string {
+function buildWebVtt(rawWords: WordToken[], totalDurationMs: number): string {
+  const words = collapseDisplayTokens(rawWords);
   const cues: Array<{ startMs: number; endMs: number; text: string }> = [];
   let bucket: WordToken[] = [];
 
   const flush = () => {
     if (bucket.length === 0) return;
     const startMs = bucket[0]!.startMs;
-    const endMs = Math.min(totalDurationMs, Math.max(startMs + 420, bucket[bucket.length - 1]!.endMs + 140));
-    const joined = polishCaptionPhrase(bucket.map((w) => w.text).join(" "));
+    const endMs = Math.min(
+      totalDurationMs,
+      Math.max(startMs + 420, bucket[bucket.length - 1]!.endMs + 180),
+    );
+    const joined = bucket.map((w) => w.text).join(" ");
     cues.push({ startMs, endMs, text: joined });
     bucket = [];
   };
@@ -256,19 +328,31 @@ function buildWebVtt(words: WordToken[], totalDurationMs: number): string {
   for (let i = 0; i < words.length; i++) {
     const word = words[i]!;
     const prev = bucket[bucket.length - 1];
-    if (prev && word.startMs - prev.endMs > 550) {
+    // Flush cleanly across sentence or chapter pauses (>= 420ms)
+    if (prev && word.startMs - prev.endMs >= 420) {
       flush();
     }
     bucket.push(word);
     const charLen = bucket.reduce((sum, w) => sum + w.text.length + 1, 0);
-    const endsPunct = /[.,!?;:]$/.test(word.text);
-    if (bucket.length >= 9 || charLen >= 58 || (endsPunct && bucket.length >= 5)) {
+    const endsSentence = /[.!?]$/.test(word.text);
+    const endsClause = /[,;:]$/.test(word.text);
+    const nextWord = words[i + 1];
+    const nextIsLastBeforePause =
+      nextWord !== undefined &&
+      (/[.!?]$/.test(nextWord.text) ||
+        (words[i + 2] !== undefined && words[i + 2]!.startMs - nextWord.endMs >= 420));
+
+    if (endsSentence) {
+      flush();
+    } else if (
+      !nextIsLastBeforePause &&
+      (bucket.length >= 9 || charLen >= 58 || (endsClause && bucket.length >= 5))
+    ) {
       flush();
     }
   }
   flush();
 
-  // Prevent overlapping cue end/start boundaries
   for (let i = 0; i < cues.length - 1; i++) {
     if (cues[i]!.endMs > cues[i + 1]!.startMs - 20) {
       cues[i]!.endMs = Math.max(cues[i]!.startMs + 250, cues[i + 1]!.startMs - 20);
@@ -285,9 +369,6 @@ function buildWebVtt(words: WordToken[], totalDurationMs: number): string {
   return `${lines.join("\n").trimEnd()}\n`;
 }
 
-/**
- * Aligns spoken text punctuation onto raw WordBoundary tokens from msedge-tts.
- */
 function attachPunctuation(spokenText: string, rawWords: WordToken[]): WordToken[] {
   const displayTokens = spokenText.trim().split(/\s+/);
   let cursor = 0;
@@ -307,16 +388,16 @@ function attachPunctuation(spokenText: string, rawWords: WordToken[]): WordToken
 
 function writeStereoWav(samplesL: Float32Array, samplesR: Float32Array): Buffer {
   const numFrames = samplesL.length;
-  const dataSize = numFrames * 4; // 2 channels * 16-bit
+  const dataSize = numFrames * 4;
   const buf = Buffer.alloc(44 + dataSize);
 
   buf.write("RIFF", 0);
   buf.writeUInt32LE(36 + dataSize, 4);
   buf.write("WAVE", 8);
   buf.write("fmt ", 12);
-  buf.writeUInt32LE(16, 16); // PCM
-  buf.writeUInt16LE(1, 20); // Linear PCM
-  buf.writeUInt16LE(2, 22); // Stereo
+  buf.writeUInt32LE(16, 16);
+  buf.writeUInt16LE(1, 20);
+  buf.writeUInt16LE(2, 22);
   buf.writeUInt32LE(SAMPLE_RATE, 24);
   buf.writeUInt32LE(SAMPLE_RATE * 4, 28);
   buf.writeUInt16LE(4, 32);
@@ -336,7 +417,6 @@ function writeStereoWav(samplesL: Float32Array, samplesR: Float32Array): Buffer 
 }
 
 function readMonoPcm16Wav(buf: Buffer): Int16Array {
-  // Locate 'data' chunk reliably even if ffmpeg writes a LIST/INFO chunk
   let pos = 12;
   while (pos + 8 <= buf.length) {
     const chunkId = buf.toString("ascii", pos, pos + 4);
@@ -357,9 +437,29 @@ function readMonoPcm16Wav(buf: Buffer): Int16Array {
 }
 
 /**
- * Generates a warm, studio-grade ambient harmonic pad (Cmaj9 -> Am9 -> Fmaj7 -> G6)
- * at 48kHz stereo, ready for sidechain ducking under the voiceover.
+ * Trim leading/trailing near-silence (< -52 dBFS) from a single TTS sentence WAV
+ * so our explicit SENTENCE_PAUSE_MS (650ms) and CHAPTER pauses are exact and consistent.
  */
+function trimSilenceMono(pcm: Int16Array): { trimmed: Int16Array; trimmedLeadMs: number } {
+  const threshold = 85; // ~ -51.7 dBFS in 16-bit PCM
+  let start = 0;
+  while (start < pcm.length && Math.abs(pcm[start]!) < threshold) {
+    start++;
+  }
+  let end = pcm.length - 1;
+  while (end > start && Math.abs(pcm[end]!) < threshold) {
+    end--;
+  }
+  // Keep a tiny 25ms natural onset/release pad so consonants/breaths are never clipped
+  const pad = Math.round(0.025 * SAMPLE_RATE);
+  const safeStart = Math.max(0, start - pad);
+  const safeEnd = Math.min(pcm.length, end + pad + 1);
+  return {
+    trimmed: pcm.subarray(safeStart, safeEnd),
+    trimmedLeadMs: (safeStart / SAMPLE_RATE) * 1000,
+  };
+}
+
 function synthesizeAmbientPad(durationMs: number): Buffer {
   const totalSamples = Math.ceil((durationMs / 1000) * SAMPLE_RATE);
   const left = new Float32Array(totalSamples);
@@ -371,7 +471,7 @@ function synthesizeAmbientPad(durationMs: number): Buffer {
     [87.31, 174.61, 220.0, 261.63, 329.63], // Fmaj7
     [98.0, 196.0, 246.94, 293.66, 329.63], // G6
   ];
-  const chordLenSec = 6.0;
+  const chordLenSec = 6.5;
   const totalSec = totalSamples / SAMPLE_RATE;
 
   for (let i = 0; i < totalSamples; i++) {
@@ -380,7 +480,6 @@ function synthesizeAmbientPad(durationMs: number): Buffer {
     const idxA = Math.floor(pos) % chords.length;
     const idxB = (idxA + 1) % chords.length;
     const frac = pos - Math.floor(pos);
-    // Smooth cosine crossfade across last 1.5s of each chord
     const xfade = frac > 0.75 ? 0.5 - 0.5 * Math.cos(((frac - 0.75) / 0.25) * Math.PI) : 0;
 
     const chordA = chords[idxA]!;
@@ -391,8 +490,8 @@ function synthesizeAmbientPad(durationMs: number): Buffer {
     for (let n = 0; n < chordA.length; n++) {
       const fA = chordA[n]!;
       const fB = chordB[n]!;
-      const panL = 0.58 + 0.22 * Math.sin(t * 0.28 + n);
-      const panR = 0.58 + 0.22 * Math.cos(t * 0.28 + n);
+      const panL = 0.58 + 0.22 * Math.sin(t * 0.25 + n);
+      const panR = 0.58 + 0.22 * Math.cos(t * 0.25 + n);
 
       const vA =
         Math.sin(2 * Math.PI * fA * t) * 0.65 +
@@ -406,11 +505,9 @@ function synthesizeAmbientPad(durationMs: number): Buffer {
       sigR += note * weight * panR;
     }
 
-    // Gentle rhythmic pulse shimmer
-    const shimmer = 0.88 + 0.12 * Math.sin(2 * Math.PI * 0.5 * t);
-    // Global fade-in (0.9s) and fade-out (1.3s)
+    const shimmer = 0.88 + 0.12 * Math.sin(2 * Math.PI * 0.45 * t);
     const fadeIn = Math.min(1, t / 0.9);
-    const fadeOut = Math.min(1, Math.max(0, (totalSec - t) / 1.3));
+    const fadeOut = Math.min(1, Math.max(0, (totalSec - t) / 1.4));
     const masterGain = 0.22 * shimmer * fadeIn * fadeOut;
 
     left[i] = sigL * masterGain;
@@ -420,9 +517,6 @@ function synthesizeAmbientPad(durationMs: number): Buffer {
   return writeStereoWav(left, right);
 }
 
-/**
- * Generates subtle UI sound FX aligned to exact scene events.
- */
 function synthesizeSfxTrack(
   durationMs: number,
   events: Array<{ timeSec: number; kind: "whoosh" | "tick_burst" | "chime" | "shield" }>,
@@ -431,7 +525,6 @@ function synthesizeSfxTrack(
   const left = new Float32Array(totalSamples);
   const right = new Float32Array(totalSamples);
 
-  // Deterministic PRNG for clean filtered air whoosh
   let seed = 0x51f15e;
   const nextRand = () => {
     seed = (seed * 1664525 + 1013904223) >>> 0;
@@ -449,7 +542,7 @@ function synthesizeSfxTrack(
         const sweepFreq = 260 + 480 * u;
         lp = lp * 0.86 + nextRand() * 0.14;
         const tone = Math.sin(2 * Math.PI * sweepFreq * (i / SAMPLE_RATE)) * 0.35;
-        const sample = (lp * 0.8 + tone * 0.4) * env * 0.16;
+        const sample = (lp * 0.8 + tone * 0.4) * env * 0.15;
         left[startIdx + i]! += sample * (1 - 0.3 * u);
         right[startIdx + i]! += sample * (0.7 + 0.3 * u);
       }
@@ -518,10 +611,11 @@ async function main(): Promise<void> {
   });
 
   const manifests: Record<string, VideoTimingManifest> = {};
+  const sentencePauseSamples = Math.round((SENTENCE_PAUSE_MS / 1000) * SAMPLE_RATE);
 
   try {
     for (const spec of VIDEO_SPECS) {
-      console.log(`Synthesizing neural voiceover & captions for ${spec.slug}...`);
+      console.log(`Synthesizing neural voiceover (1.0x + 650ms sentence pauses) & captions for ${spec.slug}...`);
       const videoAudioDir = path.join(AUDIO_OUT_DIR, spec.slug);
       await fs.mkdir(videoAudioDir, { recursive: true });
 
@@ -543,23 +637,81 @@ async function main(): Promise<void> {
         const sceneTmpDir = path.join(videoAudioDir, scene.id);
         await fs.mkdir(sceneTmpDir, { recursive: true });
 
-        const { audioFilePath, metadataFilePath } = await tts.toFile(
-          sceneTmpDir,
-          scene.spokenText,
-          { rate: 1.04 },
-        );
+        const sentenceClips: Int16Array[] = [];
+        const sceneRelativeWords: WordToken[] = [];
+        let sceneSamplesAcc = 0;
 
-        const wavPath = path.join(sceneTmpDir, "voice.wav");
-        execFileSync(
-          ffmpegBin,
-          ["-y", "-i", audioFilePath, "-ac", "1", "-ar", String(SAMPLE_RATE), "-c:a", "pcm_s16le", wavPath],
-          { stdio: "ignore" },
-        );
+        for (let sIdx = 0; sIdx < scene.sentences.length; sIdx++) {
+          const sentenceText = scene.sentences[sIdx]!;
+          const sentDir = path.join(sceneTmpDir, `s_${sIdx}`);
+          await fs.mkdir(sentDir, { recursive: true });
 
-        const wavBuf = await fs.readFile(wavPath);
-        const pcm = readMonoPcm16Wav(wavBuf);
-        const voiceDurationMs = Math.round((pcm.length / SAMPLE_RATE) * 1000);
+          const { audioFilePath, metadataFilePath } = await tts.toFile(sentDir, sentenceText, {
+            rate: SPEECH_RATE,
+          });
 
+          const wavPath = path.join(sentDir, "voice.wav");
+          execFileSync(
+            ffmpegBin,
+            [
+              "-y",
+              "-i",
+              audioFilePath,
+              "-ac",
+              "1",
+              "-ar",
+              String(SAMPLE_RATE),
+              "-c:a",
+              "pcm_s16le",
+              wavPath,
+            ],
+            { stdio: "ignore" },
+          );
+
+          const rawPcm = readMonoPcm16Wav(await fs.readFile(wavPath));
+          const { trimmed, trimmedLeadMs } = trimSilenceMono(rawPcm);
+          const sentenceStartOffsetMs = (sceneSamplesAcc / SAMPLE_RATE) * 1000;
+
+          if (metadataFilePath) {
+            const metaRaw = JSON.parse(await fs.readFile(metadataFilePath, "utf8")) as {
+              Metadata?: EdgeMetadataEntry[];
+            };
+            const rawSentWords: WordToken[] = [];
+            for (const entry of metaRaw.Metadata ?? []) {
+              if (entry.Type !== "WordBoundary") continue;
+              const text = entry.Data?.text?.Text?.trim();
+              if (!text) continue;
+              const rawWordOffsetMs = Math.max(0, (entry.Data?.Offset ?? 0) / 10_000 - trimmedLeadMs);
+              const durMs = Math.max(80, (entry.Data?.Duration ?? 0) / 10_000);
+              rawSentWords.push({
+                text,
+                startMs: sentenceStartOffsetMs + rawWordOffsetMs,
+                endMs: sentenceStartOffsetMs + rawWordOffsetMs + durMs,
+              });
+            }
+            sceneRelativeWords.push(...attachPunctuation(sentenceText, rawSentWords));
+          }
+
+          sentenceClips.push(trimmed);
+          sceneSamplesAcc += trimmed.length;
+          if (sIdx < scene.sentences.length - 1) {
+            sceneSamplesAcc += sentencePauseSamples;
+          }
+        }
+
+        // Assemble full scene mono PCM with exact 650ms pauses between sentences
+        const scenePcm = new Int16Array(sceneSamplesAcc);
+        let sceneWrite = 0;
+        for (let sIdx = 0; sIdx < sentenceClips.length; sIdx++) {
+          const clip = sentenceClips[sIdx]!;
+          scenePcm.set(clip, sceneWrite);
+          sceneWrite += clip.length;
+          if (sIdx < sentenceClips.length - 1) {
+            sceneWrite += sentencePauseSamples;
+          }
+        }
+
+        const voiceDurationMs = Math.round((scenePcm.length / SAMPLE_RATE) * 1000);
         const rawDurationMs = scene.leadInMs + voiceDurationMs + scene.tailOutMs;
         const durationInFrames = Math.ceil((rawDurationMs / 1000) * FPS);
         const alignedDurationMs = Math.round((durationInFrames / FPS) * 1000);
@@ -567,24 +719,12 @@ async function main(): Promise<void> {
         const startMs = Math.round((startFrame / FPS) * 1000);
         const voiceOffsetMs = startMs + scene.leadInMs;
 
-        if (metadataFilePath) {
-          const metaRaw = JSON.parse(await fs.readFile(metadataFilePath, "utf8")) as {
-            Metadata?: EdgeMetadataEntry[];
-          };
-          const rawSceneWords: WordToken[] = [];
-          for (const entry of metaRaw.Metadata ?? []) {
-            if (entry.Type !== "WordBoundary") continue;
-            const text = entry.Data?.text?.Text?.trim();
-            if (!text) continue;
-            const offsetMs = (entry.Data?.Offset ?? 0) / 10_000;
-            const durMs = Math.max(80, (entry.Data?.Duration ?? 0) / 10_000);
-            rawSceneWords.push({
-              text,
-              startMs: voiceOffsetMs + offsetMs,
-              endMs: voiceOffsetMs + offsetMs + durMs,
-            });
-          }
-          allWords.push(...attachPunctuation(scene.spokenText, rawSceneWords));
+        for (const w of sceneRelativeWords) {
+          allWords.push({
+            text: w.text,
+            startMs: voiceOffsetMs + w.startMs,
+            endMs: voiceOffsetMs + w.endMs,
+          });
         }
 
         for (const ev of scene.sfxEvents) {
@@ -596,9 +736,9 @@ async function main(): Promise<void> {
 
         const leadSamples = Math.round((scene.leadInMs / 1000) * SAMPLE_RATE);
         const totalSceneSamples = Math.round((durationInFrames / FPS) * SAMPLE_RATE);
-        const tailSamples = Math.max(0, totalSceneSamples - leadSamples - pcm.length);
+        const tailSamples = Math.max(0, totalSceneSamples - leadSamples - scenePcm.length);
 
-        sceneWaveBuffers.push({ leadSamples, pcm, tailSamples });
+        sceneWaveBuffers.push({ leadSamples, pcm: scenePcm, tailSamples });
         sceneTimings.push({
           id: scene.id,
           startFrame,
@@ -616,7 +756,6 @@ async function main(): Promise<void> {
       const totalDurationMs = Math.round((totalFrames / FPS) * 1000);
       const totalSamples = Math.round((totalFrames / FPS) * SAMPLE_RATE);
 
-      // Stitch stereo 48kHz voiceover WAV aligned frame-for-frame
       const voiceL = new Float32Array(totalSamples);
       const voiceR = new Float32Array(totalSamples);
       let writeCursor = 0;
@@ -641,7 +780,6 @@ async function main(): Promise<void> {
         synthesizeSfxTrack(totalDurationMs, sfxTimeline),
       );
 
-      // Write synced WebVTT captions directly into site/media/<slug>.vtt
       const vttContent = buildWebVtt(allWords, totalDurationMs);
       const vttOutPath = path.join(SITE_MEDIA_DIR, `${spec.slug}.vtt`);
       await fs.writeFile(vttOutPath, vttContent, "utf8");

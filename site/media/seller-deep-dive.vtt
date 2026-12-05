@@ -1,45 +1,49 @@
 WEBVTT
 
 1
-00:00:00.460 --> 00:00:03.481
-Fiverr's AI search returns at most five sellers per
+00:00:00.550 --> 00:00:03.563
+Fiverr's AI search returns at most five sellers for
 
 2
-00:00:03.501 --> 00:00:06.880
-buyer prompt. GigCraft probes real buyer queries in reverse
+00:00:03.583 --> 00:00:04.650
+any buyer prompt.
 
 3
-00:00:06.900 --> 00:00:10.658
-so @nordic_saas sees exact top-five AI visibility immediately.
+00:00:05.180 --> 00:00:07.713
+GigCraft runs real buyer queries in reverse,
 
 4
-00:00:11.820 --> 00:00:15.169
-Next, analyze_pricing_benchmarks computes twenty-fifth,
+00:00:07.808 --> 00:00:11.113
+showing whether your profile lands inside that top-five window.
 
 5
-00:00:15.246 --> 00:00:18.687
-median, seventy-fifth, and ninetieth percentile bars across
+00:00:12.467 --> 00:00:15.858
+Next, the pricing benchmark tool calculates twenty-fifth,
 
 6
-00:00:18.707 --> 00:00:22.401
-Basic, Standard, and Premium tiers so you anchor packages
+00:00:15.878 --> 00:00:19.458
+median, seventy-fifth, and ninetieth percentile bars across
 
 7
-00:00:22.421 --> 00:00:23.030
-with data.
+00:00:19.478 --> 00:00:22.258
+Basic, Standard, and Premium tiers.
 
 8
-00:00:24.187 --> 00:00:26.070
-After refining your gig on Fiverr,
+00:00:22.803 --> 00:00:25.199
+You can anchor every package price with real market
 
 9
-00:00:26.182 --> 00:00:29.183
-diff_audit_snapshots verifies measurable progress,
+00:00:25.219 --> 00:00:26.611
+data instead of guessing.
 
 10
-00:00:29.295 --> 00:00:31.691
-tracking rank climbs from #4 → #2
+00:00:27.967 --> 00:00:29.812
+After refining your gig on Fiverr,
 
 11
-00:00:31.711 --> 00:00:33.233
-alongside review growth.
+00:00:29.832 --> 00:00:33.037
+snapshot comparison verifies what actually improved.
+
+12
+00:00:33.566 --> 00:00:37.811
+Track rank climbs from #4 → #2 alongside review growth over time.
