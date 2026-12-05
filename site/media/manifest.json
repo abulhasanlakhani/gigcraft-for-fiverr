@@ -14,13 +14,13 @@
       "assets": {
         "mp4": {
           "filename": "hero-explainer.mp4",
-          "sha256": "a6b94563d2364ea394a09346c71e12181c9ae8f0d432334031865f01bc0e74d4",
-          "bytes": 8294667
+          "sha256": "0187c85550b4a8f83ef1cd8bd638c02704eb55eed221db5b3045e843623134e5",
+          "bytes": 6839844
         },
         "webm": {
           "filename": "hero-explainer.webm",
-          "sha256": "011feb7882d35d6fea272102ea4e0cf3f7a6c91fd697bcd1f180b7ecb559c6fa",
-          "bytes": 9460501
+          "sha256": "28b492aca6289269b847bb4e5bd0ce02501c4d9c8a44cde4be29fa2ff1d381cd",
+          "bytes": 8969758
         },
         "poster": {
           "filename": "hero-explainer-poster.webp",
@@ -46,13 +46,13 @@
       "assets": {
         "mp4": {
           "filename": "buyer-deep-dive.mp4",
-          "sha256": "d9f9ef09cdb086fe11583de4d652b78a4173bde8bfbecbc2fd81a4a8db08d4e3",
-          "bytes": 3918480
+          "sha256": "871a463c379b79f0f8da4c71be238440d629c924f43fe120fcc3123a00e4c91b",
+          "bytes": 3292409
         },
         "webm": {
           "filename": "buyer-deep-dive.webm",
-          "sha256": "7bd174bae070004059b47c041eaa6bcb59b3be42e0e7e9ad95d6324dd1121326",
-          "bytes": 4448492
+          "sha256": "fe17650e656e3e12f491bfa1b3c4c55b801ddb71cf4a81de3a6f624bb06597e5",
+          "bytes": 4266529
         },
         "poster": {
           "filename": "buyer-deep-dive-poster.webp",
@@ -78,13 +78,13 @@
       "assets": {
         "mp4": {
           "filename": "seller-deep-dive.mp4",
-          "sha256": "6ed568207fd041944dbbc5ccb0ca196ce66d454549472ccf469872b709e0b8c5",
-          "bytes": 2864449
+          "sha256": "7646bdf0c91df057f5d71e24060aa022504f1e3fe46d0e02bfc2688c9080735f",
+          "bytes": 2556118
         },
         "webm": {
           "filename": "seller-deep-dive.webm",
-          "sha256": "49edf0a265bfa2ddae0f82f284a8d1191101a3a319097551746e315fd1ee06b2",
-          "bytes": 3555732
+          "sha256": "d2584a0ae22c061b92768b4c206ab0d64724bfcef406ea6b03a1ca5ede993b63",
+          "bytes": 3467789
         },
         "poster": {
           "filename": "seller-deep-dive-poster.webp",

@@ -352,19 +352,6 @@ a:hover {
   gap: 0.45rem;
 }
 
-.media-tag {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.16rem 0.55rem;
-  border-radius: 999px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-strong);
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
 .media-player {
   display: block;
   width: 100%;
