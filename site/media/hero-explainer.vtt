@@ -1,77 +1,93 @@
 WEBVTT
 
 1
-00:00:00.520 --> 00:00:02.523
+00:00:00.550 --> 00:00:02.558
 Hiring on Fiverr through AI chat,
 
 2
-00:00:02.852 --> 00:00:05.600
-or wondering if AI assistants even surface your gigs,
+00:00:02.815 --> 00:00:05.908
+or wondering whether AI assistants even surface your gigs,
 
 3
-00:00:05.700 --> 00:00:09.464
-usually feels like guesswork. Raw search replies lack deterministic
+00:00:06.015 --> 00:00:07.558
+often feels like guesswork.
 
 4
-00:00:09.484 --> 00:00:12.329
-math, red-flag checks, or persistent memory.
+00:00:08.092 --> 00:00:10.888
+Raw chat replies have no repeatable scoring math,
 
 5
-00:00:13.627 --> 00:00:16.804
-GigCraft for Fiverr solves both with an open-source two-server
+00:00:10.908 --> 00:00:14.151
+no red-flag checks, and no memory between sessions.
 
 6
-00:00:16.824 --> 00:00:20.552
-companion architecture. Your AI client queries Fiverr's official
+00:00:15.500 --> 00:00:18.246
+GigCraft for Fiverr solves both with an open-source,
 
 7
-00:00:20.572 --> 00:00:24.483
-remote MCP directly, while GigCraft runs locally over stdio
+00:00:18.291 --> 00:00:19.996
+two-server companion design.
 
 8
-00:00:24.503 --> 00:00:27.780
-to sanitize untrusted text, compute exact scores,
+00:00:20.549 --> 00:00:24.339
+Your AI assistant queries Fiverr's official remote MCP server
 
 9
-00:00:27.844 --> 00:00:29.150
-and store data privately.
+00:00:24.359 --> 00:00:26.039
+directly for live listings.
 
 10
-00:00:30.460 --> 00:00:33.088
-Buyers rank vetted talent from 0–100,
+00:00:26.617 --> 00:00:30.637
+Alongside it, GigCraft runs locally over standard I/O to sanitize
 
 11
-00:00:33.212 --> 00:00:35.372
-catch budget or delivery red flags,
+00:00:30.657 --> 00:00:33.287
+untrusted text, compute exact scores,
 
 12
-00:00:35.436 --> 00:00:39.128
-and export clean shortlists. Sellers probe top-five AI search
+00:00:33.345 --> 00:00:34.775
+and save your data privately.
 
 13
-00:00:39.148 --> 00:00:41.920
-results, benchmark tier pricing quartiles,
+00:00:36.133 --> 00:00:39.118
+Buyers rank vetted freelancers from 0–100,
 
 14
-00:00:41.997 --> 00:00:43.495
-and diff rank gains over time.
+00:00:39.213 --> 00:00:41.493
+catch budget or delivery red flags,
 
 15
-00:00:44.793 --> 00:00:47.108
-Setup takes one command with Node.js 20+,
+00:00:41.526 --> 00:00:43.231
+and export clean shortlists.
 
 16
-00:00:47.149 --> 00:00:49.765
-with zero API keys or login required.
+00:00:43.762 --> 00:00:46.472
+Sellers test top-five AI search visibility,
 
 17
-00:00:49.971 --> 00:00:53.822
-Choose Claude, Copilot, Antigravity, Codex,
+00:00:46.492 --> 00:00:49.747
+benchmark package pricing quartiles, and compare rank gains
 
 18
-00:00:53.842 --> 00:00:56.430
-or Cursor in the interactive builder below and start
+00:00:49.767 --> 00:00:50.484
+over time.
 
 19
-00:00:56.450 --> 00:00:57.227
-in seconds.
+00:00:51.850 --> 00:00:55.104
+Setup takes a single command with Node.js 20,
+
+20
+00:00:55.187 --> 00:00:57.929
+with zero API keys or login required.
+
+21
+00:00:58.464 --> 00:01:02.346
+Choose Claude, Copilot, Antigravity, Codex,
+
+22
+00:01:02.366 --> 00:01:04.584
+or Cursor in the interactive builder below,
+
+23
+00:01:04.666 --> 00:01:06.196
+and get started in seconds.

@@ -8,29 +8,29 @@
       "width": 1920,
       "height": 1080,
       "fps": 60,
-      "durationSeconds": 58.5,
-      "integratedLoudnessLufs": -16.04,
+      "durationSeconds": 67.23,
+      "integratedLoudnessLufs": -16.01,
       "truePeakDb": -1.5,
       "assets": {
         "mp4": {
           "filename": "hero-explainer.mp4",
-          "sha256": "3c5aa46661a6121bce8faabc9de73580d9583e2915ec34c9addb096dd7e2bc37",
-          "bytes": 7976009
+          "sha256": "a6b94563d2364ea394a09346c71e12181c9ae8f0d432334031865f01bc0e74d4",
+          "bytes": 8294667
         },
         "webm": {
           "filename": "hero-explainer.webm",
-          "sha256": "ee1f358a445f2f17ea394b917ce711f0aa52073e21d2a185a479ccd930271fd9",
-          "bytes": 8016770
+          "sha256": "011feb7882d35d6fea272102ea4e0cf3f7a6c91fd697bcd1f180b7ecb559c6fa",
+          "bytes": 9460501
         },
         "poster": {
           "filename": "hero-explainer-poster.webp",
-          "sha256": "8ff34a7be009d5c7487fe0b4d16273f302544082b572692429061d4f7d641e5c",
-          "bytes": 129378
+          "sha256": "c8c0bccb9dded4a262934aec714cdb832bf2664fb63071bff6799f2e12deea45",
+          "bytes": 129396
         },
         "captions": {
           "filename": "hero-explainer.vtt",
-          "sha256": "cdf68e390f3b8c0dbb02c03e9ac9909b125d8dd937b0aadfefc94ce9c8f70124",
-          "bytes": 1510
+          "sha256": "f96651a16eeed417faa01f45c5786ddb1bc90d2d225deab0a7f9e9917cc5164f",
+          "bytes": 1734
         }
       }
     },
@@ -40,29 +40,29 @@
       "width": 1920,
       "height": 1080,
       "fps": 60,
-      "durationSeconds": 33.4,
+      "durationSeconds": 38.75,
       "integratedLoudnessLufs": -16.11,
       "truePeakDb": -1.5,
       "assets": {
         "mp4": {
           "filename": "buyer-deep-dive.mp4",
-          "sha256": "554fc316d107da7c755960c2acac35c52ee85f50d1a004cf773579bfb589c23c",
-          "bytes": 3725700
+          "sha256": "d9f9ef09cdb086fe11583de4d652b78a4173bde8bfbecbc2fd81a4a8db08d4e3",
+          "bytes": 3918480
         },
         "webm": {
           "filename": "buyer-deep-dive.webm",
-          "sha256": "5a0bc3e60c21f878e2b151e9ce330755bfa48a23f83219e10e398829e007e1c2",
-          "bytes": 3724210
+          "sha256": "7bd174bae070004059b47c041eaa6bcb59b3be42e0e7e9ad95d6324dd1121326",
+          "bytes": 4448492
         },
         "poster": {
           "filename": "buyer-deep-dive-poster.webp",
-          "sha256": "debc1672b1faf42e925798b05d22e87318adfff97401013d32754523b6cc04a8",
-          "bytes": 87684
+          "sha256": "6a0fbbde7e4f10aba64d4d08559c19d57b4dcc80406f07cd28b123dc38c55924",
+          "bytes": 87532
         },
         "captions": {
           "filename": "buyer-deep-dive.vtt",
-          "sha256": "25b125e2b6fee0f72230da6b33f356ab6ef6eff49a99b7bc2f1e67490fbd77b8",
-          "bytes": 894
+          "sha256": "54408620e52a60efd793128abce28b6a76fb49abb0c4c2a12930dd3d7670a8b7",
+          "bytes": 971
         }
       }
     },
@@ -72,29 +72,29 @@
       "width": 1920,
       "height": 1080,
       "fps": 60,
-      "durationSeconds": 34.37,
-      "integratedLoudnessLufs": -16.04,
+      "durationSeconds": 38.87,
+      "integratedLoudnessLufs": -16.11,
       "truePeakDb": -1.5,
       "assets": {
         "mp4": {
           "filename": "seller-deep-dive.mp4",
-          "sha256": "ba49fc250fafcb5a56ddcdf6cf9e85d02a7bdfaf6e6faad02d26f3170985af1d",
-          "bytes": 2627578
+          "sha256": "6ed568207fd041944dbbc5ccb0ca196ce66d454549472ccf469872b709e0b8c5",
+          "bytes": 2864449
         },
         "webm": {
           "filename": "seller-deep-dive.webm",
-          "sha256": "3a55c2a355b08e6dbc1fc0c2506f191b1e437a131518aabce44f566f13aaa35e",
-          "bytes": 3092314
+          "sha256": "49edf0a265bfa2ddae0f82f284a8d1191101a3a319097551746e315fd1ee06b2",
+          "bytes": 3555732
         },
         "poster": {
           "filename": "seller-deep-dive-poster.webp",
-          "sha256": "1e13e59e0f4a901c9075ad1d429a26b8a64487669401ef5d80babead7a0a733f",
-          "bytes": 81434
+          "sha256": "23265a363ae10e91d333b347393740af4c85c7996d1cdd98c711ca19637f1dd2",
+          "bytes": 81330
         },
         "captions": {
           "filename": "seller-deep-dive.vtt",
-          "sha256": "ccf8ba1068ee7f51f3918ecf4489b9b96dfbe403dcde812530be8d85f1a745de",
-          "bytes": 879
+          "sha256": "02e3fa17808dc8b1c21be3ac3bfb9631810b66a8c6a9ce4388d5f5c6ec2ce7d5",
+          "bytes": 973
         }
       }
     }

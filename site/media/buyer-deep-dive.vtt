@@ -1,45 +1,49 @@
 WEBVTT
 
 1
-00:00:00.460 --> 00:00:03.156
-Ask your AI assistant for vetted Next.js and js
+00:00:00.550 --> 00:00:03.828
+Ask your AI assistant for vetted Next.js and Stripe
 
 2
-00:00:03.176 --> 00:00:05.981
-and Stripe developers under $600 within seven
+00:00:03.848 --> 00:00:07.566
+specialists under $600, delivered within 7 days.
 
 3
-00:00:06.001 --> 00:00:09.404
-days. GigCraft's score_candidates tool ranks sellers zero
+00:00:08.105 --> 00:00:11.053
+GigCraft's candidate scoring tool ranks every seller from
 
 4
-00:00:09.424 --> 00:00:11.920
-to one hundred across six transparent weights.
+00:00:11.073 --> 00:00:14.115
+0–100 across six transparent weights.
 
 5
-00:00:13.087 --> 00:00:16.376
-Over-budget or slow-delivery quotes get flagged automatically,
+00:00:15.450 --> 00:00:17.900
+Quotes that exceed your budget or delivery window are
 
 6
-00:00:16.525 --> 00:00:19.906
-while untrusted marketplace text is sanitized so prompt-injection
+00:00:17.920 --> 00:00:19.275
+flagged automatically.
 
 7
-00:00:19.926 --> 00:00:21.917
-attempts never sway numeric scores.
+00:00:19.842 --> 00:00:23.050
+Every marketplace bio and note is also sanitized,
 
 8
-00:00:23.087 --> 00:00:25.819
-Save top picks like @alex_nextjs to a persistent
+00:00:23.108 --> 00:00:26.413
+so prompt-injection text can never manipulate numeric scores.
 
 9
-00:00:25.839 --> 00:00:28.359
-local shortlist, track contacted status,
+00:00:27.750 --> 00:00:30.733
+Save top-ranked sellers to a persistent local shortlist and
 
 10
-00:00:28.448 --> 00:00:31.637
-and export formula-safe Markdown or CSV tables ready for
+00:00:30.753 --> 00:00:32.295
+track who you have contacted.
 
 11
-00:00:31.657 --> 00:00:32.253
-your team.
+00:00:32.829 --> 00:00:36.163
+When you are ready, export formula-safe Markdown or CSV
+
+12
+00:00:36.183 --> 00:00:37.688
+tables straight for your team.

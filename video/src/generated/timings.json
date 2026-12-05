@@ -3,44 +3,44 @@
     "slug": "hero-explainer",
     "compositionId": "HeroExplainer",
     "fps": 60,
-    "durationInFrames": 3510,
-    "durationMs": 58500,
+    "durationInFrames": 4034,
+    "durationMs": 67233,
     "scenes": [
       {
         "id": "problem",
         "startFrame": 0,
-        "durationInFrames": 790,
+        "durationInFrames": 897,
         "startMs": 0,
-        "durationMs": 13167,
-        "voiceOffsetMs": 420,
-        "voiceDurationMs": 12120
+        "durationMs": 14950,
+        "voiceOffsetMs": 550,
+        "voiceDurationMs": 13487
       },
       {
         "id": "architecture",
-        "startFrame": 790,
-        "durationInFrames": 1010,
-        "startMs": 13167,
-        "durationMs": 16833,
-        "voiceOffsetMs": 13527,
-        "voiceDurationMs": 15840
+        "startFrame": 897,
+        "durationInFrames": 1238,
+        "startMs": 14950,
+        "durationMs": 20633,
+        "voiceOffsetMs": 15500,
+        "voiceDurationMs": 19182
       },
       {
         "id": "highlights",
-        "startFrame": 1800,
-        "durationInFrames": 860,
-        "startMs": 30000,
-        "durationMs": 14333,
-        "voiceOffsetMs": 30360,
-        "voiceDurationMs": 13344
+        "startFrame": 2135,
+        "durationInFrames": 943,
+        "startMs": 35583,
+        "durationMs": 15717,
+        "voiceOffsetMs": 36133,
+        "voiceDurationMs": 14251
       },
       {
         "id": "setup",
-        "startFrame": 2660,
-        "durationInFrames": 850,
-        "startMs": 44333,
-        "durationMs": 14167,
-        "voiceOffsetMs": 44693,
-        "voiceDurationMs": 12744
+        "startFrame": 3078,
+        "durationInFrames": 956,
+        "startMs": 51300,
+        "durationMs": 15933,
+        "voiceOffsetMs": 51850,
+        "voiceDurationMs": 14229
       }
     ]
   },
@@ -48,35 +48,35 @@
     "slug": "buyer-deep-dive",
     "compositionId": "BuyerDeepDive",
     "fps": 60,
-    "durationInFrames": 2004,
-    "durationMs": 33400,
+    "durationInFrames": 2325,
+    "durationMs": 38750,
     "scenes": [
       {
         "id": "buyer-score",
         "startFrame": 0,
-        "durationInFrames": 760,
+        "durationInFrames": 894,
         "startMs": 0,
-        "durationMs": 12667,
-        "voiceOffsetMs": 360,
-        "voiceDurationMs": 11784
+        "durationMs": 14900,
+        "voiceOffsetMs": 550,
+        "voiceDurationMs": 13448
       },
       {
         "id": "buyer-flags",
-        "startFrame": 760,
-        "durationInFrames": 600,
-        "startMs": 12667,
-        "durationMs": 10000,
-        "voiceOffsetMs": 12987,
-        "voiceDurationMs": 9144
+        "startFrame": 894,
+        "durationInFrames": 738,
+        "startMs": 14900,
+        "durationMs": 12300,
+        "voiceOffsetMs": 15450,
+        "voiceDurationMs": 10850
       },
       {
         "id": "buyer-export",
-        "startFrame": 1360,
-        "durationInFrames": 644,
-        "startMs": 22667,
-        "durationMs": 10733,
-        "voiceOffsetMs": 22987,
-        "voiceDurationMs": 9480
+        "startFrame": 1632,
+        "durationInFrames": 693,
+        "startMs": 27200,
+        "durationMs": 11550,
+        "voiceOffsetMs": 27750,
+        "voiceDurationMs": 9838
       }
     ]
   },
@@ -84,35 +84,35 @@
     "slug": "seller-deep-dive",
     "compositionId": "SellerDeepDive",
     "fps": 60,
-    "durationInFrames": 2062,
-    "durationMs": 34367,
+    "durationInFrames": 2332,
+    "durationMs": 38867,
     "scenes": [
       {
         "id": "seller-probe",
         "startFrame": 0,
-        "durationInFrames": 684,
+        "durationInFrames": 715,
         "startMs": 0,
-        "durationMs": 11400,
-        "voiceOffsetMs": 360,
-        "voiceDurationMs": 10512
+        "durationMs": 11917,
+        "voiceOffsetMs": 550,
+        "voiceDurationMs": 10461
       },
       {
         "id": "seller-quartiles",
-        "startFrame": 684,
-        "durationInFrames": 742,
-        "startMs": 11400,
-        "durationMs": 12367,
-        "voiceOffsetMs": 11720,
-        "voiceDurationMs": 11520
+        "startFrame": 715,
+        "durationInFrames": 930,
+        "startMs": 11917,
+        "durationMs": 15500,
+        "voiceOffsetMs": 12467,
+        "voiceDurationMs": 14048
       },
       {
         "id": "seller-diff",
-        "startFrame": 1426,
-        "durationInFrames": 636,
-        "startMs": 23767,
-        "durationMs": 10600,
-        "voiceOffsetMs": 24087,
-        "voiceDurationMs": 9360
+        "startFrame": 1645,
+        "durationInFrames": 687,
+        "startMs": 27417,
+        "durationMs": 11450,
+        "voiceOffsetMs": 27967,
+        "voiceDurationMs": 9746
       }
     ]
   }
