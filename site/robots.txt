@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abulhasanlakhani.github.io/gigcraft-for-fiverr/sitemap.xml
+# AI & LLM summary: https://abulhasanlakhani.github.io/gigcraft-for-fiverr/llms.txt

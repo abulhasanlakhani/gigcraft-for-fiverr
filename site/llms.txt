@@ -1,0 +1,78 @@
+# GigCraft for Fiverr (`gigcraft-for-fiverr`)
+
+> Open-source Agent Skills (`SKILL.md`), native plugin manifests, and a local Companion MCP Server paired with Fiverr's official public MCP server (`https://mcp.fiverr.com/mcp`) for deterministic 0-100 buyer candidate scoring, persistent shortlists, competitor tier pricing quartiles, and seller AI-discoverability snapshot diffs.
+
+**Disclaimer:** `gigcraft-for-fiverr` is an unofficial, independent open-source toolkit and is **not affiliated with, endorsed by, or sponsored by Fiverr International Ltd.** It operates strictly alongside Fiverr's official remote MCP server (`https://mcp.fiverr.com/mcp`) with zero web scraping, zero credential handling, zero competitor copy plagiarism, and zero third-party PII storage.
+
+## Key Facts
+
+- **Package:** `gigcraft-for-fiverr` (MIT License, Node.js >= 20, zero API keys or login required)
+- **Website & Setup Builder:** https://abulhasanlakhani.github.io/gigcraft-for-fiverr/
+- **GitHub Repository:** https://github.com/abulhasanlakhani/gigcraft-for-fiverr
+- **npm Package:** https://www.npmjs.com/package/gigcraft-for-fiverr
+- **Supported AI Clients:** Claude Code, Claude Desktop, GitHub Copilot (VS Code & CLI), Antigravity, OpenAI Codex CLI, and Cursor
+
+## Two-Server Companion Architecture
+
+1. **Official Fiverr Remote MCP (`https://mcp.fiverr.com/mcp` over Streamable HTTP):** Provides live marketplace search, seller profiles, published gig tiers, recent client reviews, and Mira brief handoff via 7 model-callable tools (`find_freelancers`, `get_seller_profile`, `get_seller_reviews_summary`, `list_seller_gigs`, `list_seller_reviews`, `talk_to_mira`, `take_brief_to_mira`).
+2. **Local Companion MCP (`npx -y gigcraft-for-fiverr serve` over `stdio`):** Runs 100% locally on the user's machine with zero outbound calls to `fiverr.com`. Sanitizes untrusted marketplace strings against prompt injection, computes deterministic scoring and pricing quartiles, and stores shortlists and audit snapshots locally.
+
+## Quick Start
+
+```bash
+# Preview changes without modifying files
+npx -y gigcraft-for-fiverr setup --harness all --scope workspace --with-skills --dry-run
+
+# Configure MCP servers + all 3 bundled Agent Skills (claude | copilot | antigravity | codex | all)
+npx -y gigcraft-for-fiverr setup --harness claude --scope workspace --with-skills
+```
+
+Standard `.mcp.json` configuration (Claude Code, GitHub Copilot, Cursor):
+
+```json
+{
+  "mcpServers": {
+    "fiverr": {
+      "type": "http",
+      "url": "https://mcp.fiverr.com/mcp"
+    },
+    "gigcraft-for-fiverr": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "gigcraft-for-fiverr", "serve"]
+    }
+  }
+}
+```
+
+## Bundled Agent Skills (`.agents/skills/`)
+
+- `gigcraft-talent-sourcing`: End-to-end Fiverr freelancer sourcing, recent-review vetting, deterministic candidate scoring, persistent shortlist tracking, CSV/Markdown export, and Mira brief handoff for buyers.
+- `gigcraft-seller-audit`: Reverse top-5 AI-search discoverability checks, Basic/Standard/Premium competitor pricing quartile benchmarks, and snapshot rank tracking for Fiverr sellers and studios.
+- `gigcraft-brief-builder`: Converts a codebase, feature spec, or bug report into a structured Fiverr project brief with deliverables, scope boundaries, milestones, budget range, and screening questions without exposing secrets.
+
+## Companion MCP Tools (`gigcraft-for-fiverr`)
+
+- `score_candidates` (read-only): Deterministic 0-100 weighted candidate scoring across rating, review volume, budget fit, delivery fit, seller level, and response time with Quality-First, Budget-First, or Urgent presets and red-flag detection.
+- `manage_shortlist` (local state): Create, update, list, or remove shortlisted candidates (`shortlisted`, `contacted`, `hired`, `rejected`) across sessions in local OS profile storage.
+- `analyze_pricing_benchmarks` (read-only): Computes `min`, `p25`, `median`, `mean`, `p75`, `p90`, and `max` across Basic, Standard, Premium, and Single gig tiers plus seller percentile positioning.
+- `record_audit_snapshot` (local state): Saves a timestamped seller AI-visibility snapshot (top-5 appearance, rank position, tier prices, and competitor handles) for a target buyer query.
+- `diff_audit_snapshots` (read-only): Compares two saved snapshots to measure visibility gain/loss, rank delta, review growth, tier price shifts, and competitor turnover.
+- `export_report` (read-only): Renders spreadsheet-formula-safe RFC-4180 CSV or GitHub-flavored Markdown reports directly as tool output without writing arbitrary workspace files.
+
+## Platform Respect & Security Guardrails
+
+- Zero web scraping, zero proxying of `mcp.fiverr.com`, and zero Fiverr cookie/credential handling.
+- Strictly bounded single-session Zod schemas to prevent bulk harvesting or mass indexing.
+- Prompt-injection sanitization, `https://*.fiverr.com` URL allowlisting, and CSV formula neutralization on all untrusted marketplace text.
+- Zero competitor copy plagiarism and zero persistence of third-party review prose or buyer usernames.
+- All messaging, custom quotes, gig edits, and hiring happen directly on `fiverr.com` by the user.
+
+## Documentation & Links
+
+- [Interactive Hub & Setup Builder](https://abulhasanlakhani.github.io/gigcraft-for-fiverr/): Overview videos, client config generator, and synthetic sample reports
+- [README](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/blob/main/README.md): Full installation, architecture, and usage guide
+- [Example Prompts & Workflows](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/blob/main/docs/examples.md): Copy-paste Buyer, Seller, and Codebase-to-Brief prompts
+- [Agent Guardrails](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/blob/main/rules/AGENTS.md): Fiverr ToS, privacy, and tool boundary rules
+- [Security Policy](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/blob/main/SECURITY.md): Threat model, input sanitization, and disclosure policy
+- [Public Roadmap](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/blob/main/ROADMAP.md): Planned milestones and open epics

@@ -13,7 +13,7 @@ function parseVttTimeMs(ts: string): number {
   return Number(m[1]) * 3_600_000 + Number(m[2]) * 60_000 + Number(m[3]) * 1000 + Number(m[4]);
 }
 
-describe("GitHub Pages static site, Interactive Builder & Explainer Videos (Issues #16, #17 & #42)", () => {
+describe("GitHub Pages static site, Interactive Builder, Explainer Videos & SEO (Issues #16, #17, #42 & #18)", () => {
   it("ships required static assets, Pages workflow, and keeps npm/Docker lean", async () => {
     const requiredSiteFiles = [
       "site/index.html",
@@ -21,6 +21,10 @@ describe("GitHub Pages static site, Interactive Builder & Explainer Videos (Issu
       "site/app.js",
       "site/favicon.svg",
       "site/.nojekyll",
+      "site/og-card.png",
+      "site/robots.txt",
+      "site/sitemap.xml",
+      "site/llms.txt",
       ".github/workflows/pages.yml",
     ];
 
@@ -54,7 +58,9 @@ describe("GitHub Pages static site, Interactive Builder & Explainer Videos (Issu
     expect(html).toContain('http-equiv="Content-Security-Policy"');
     expect(html).toContain("default-src 'none'");
     expect(html).not.toContain("unsafe-inline");
-    expect(html).not.toMatch(/<(?:script|link)[^>]+https?:\/\//i);
+    expect(html).not.toMatch(
+      /<script[^>]+https?:\/\/|<link(?![^>]*\brel="canonical")[^>]+https?:\/\//i,
+    );
     expect(html).not.toMatch(/googletagmanager|google-analytics|gtag\(/i);
 
     // Mandatory Fiverr ToS & non-affiliation notice
@@ -280,5 +286,158 @@ describe("GitHub Pages static site, Interactive Builder & Explainer Videos (Issu
     expect(renderScript).toContain("out_color_matrix=bt709:out_range=tv");
     expect(renderScript).toContain("-color_range");
     expect(renderScript).toContain("-cues_to_front");
+  });
+
+  it("serves valid robots.txt, sitemap.xml, and llms.txt for crawlers and AI assistants", async () => {
+    const canonicalRoot = "https://abulhasanlakhani.github.io/gigcraft-for-fiverr/";
+
+    const robots = await fs.readFile(path.join(ROOT, "site", "robots.txt"), "utf8");
+    expect(robots).toContain("User-agent: *");
+    expect(robots).toContain("Allow: /");
+    expect(robots).toContain(`Sitemap: ${canonicalRoot}sitemap.xml`);
+
+    const sitemap = await fs.readFile(path.join(ROOT, "site", "sitemap.xml"), "utf8");
+    expect(sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
+    expect(sitemap).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
+    expect(sitemap).toContain(`<loc>${canonicalRoot}</loc>`);
+    expect(sitemap).toContain(`<loc>${canonicalRoot}llms.txt</loc>`);
+
+    const llms = await fs.readFile(path.join(ROOT, "site", "llms.txt"), "utf8");
+    expect(llms.startsWith("# GigCraft for Fiverr")).toBe(true);
+    expect(llms).toContain(
+      "not affiliated with, endorsed by, or sponsored by Fiverr International Ltd.",
+    );
+    expect(llms).toContain("https://mcp.fiverr.com/mcp");
+    for (const skill of [
+      "gigcraft-talent-sourcing",
+      "gigcraft-seller-audit",
+      "gigcraft-brief-builder",
+    ]) {
+      expect(llms).toContain(skill);
+    }
+    for (const tool of [
+      "score_candidates",
+      "manage_shortlist",
+      "analyze_pricing_benchmarks",
+      "record_audit_snapshot",
+      "diff_audit_snapshots",
+      "export_report",
+    ]) {
+      expect(llms).toContain(tool);
+    }
+    expect(llms).not.toContain("reviewer_username");
+  });
+
+  it("includes canonical, OpenGraph, and Twitter card metadata backed by a lean 1200x630 PNG", async () => {
+    const canonicalRoot = "https://abulhasanlakhani.github.io/gigcraft-for-fiverr/";
+    const expectedOgImage = `${canonicalRoot}og-card.png`;
+    const html = await fs.readFile(path.join(ROOT, "site", "index.html"), "utf8");
+
+    expect(html).toContain(`<link rel="canonical" href="${canonicalRoot}" />`);
+    expect(html).toContain('href="./llms.txt"');
+
+    // OpenGraph tags
+    expect(html).toContain('<meta property="og:type" content="website" />');
+    expect(html).toContain('<meta property="og:site_name" content="GigCraft for Fiverr" />');
+    expect(html).toContain(`<meta property="og:url" content="${canonicalRoot}" />`);
+    expect(html).toContain(`<meta property="og:image" content="${expectedOgImage}" />`);
+    expect(html).toContain('<meta property="og:image:type" content="image/png" />');
+    expect(html).toContain('<meta property="og:image:width" content="1200" />');
+    expect(html).toContain('<meta property="og:image:height" content="630" />');
+    expect(html).toMatch(/<meta\s+property="og:title"\s+content="[^"]{20,}"\s*\/>/);
+    expect(html).toMatch(/<meta\s+property="og:description"\s+content="[^"]{40,}"\s*\/>/);
+    expect(html).toMatch(/<meta\s+property="og:image:alt"\s+content="[^"]{20,}"\s*\/>/);
+
+    // Twitter / X card tags
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image" />');
+    expect(html).toContain(`<meta name="twitter:image" content="${expectedOgImage}" />`);
+    expect(html).toMatch(/<meta\s+name="twitter:title"\s+content="[^"]{20,}"\s*\/>/);
+    expect(html).toMatch(/<meta\s+name="twitter:description"\s+content="[^"]{40,}"\s*\/>/);
+
+    // Validate actual PNG binary header, exact 1200x630 IHDR dimensions, and < 80 KB size budget
+    const pngBuf = await fs.readFile(path.join(ROOT, "site", "og-card.png"));
+    expect(pngBuf.byteLength).toBeGreaterThan(2_000);
+    expect(pngBuf.byteLength).toBeLessThan(80 * 1024);
+
+    const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    expect(pngBuf.subarray(0, 8).equals(pngSignature)).toBe(true);
+    expect(pngBuf.subarray(12, 16).toString("ascii")).toBe("IHDR");
+    expect(pngBuf.readUInt32BE(16)).toBe(1200);
+    expect(pngBuf.readUInt32BE(20)).toBe(630);
+  });
+
+  it("renders synthetic Buyer & Seller report walkthroughs matching video fixtures 1:1 with zero PII or inline styles", async () => {
+    const html = await fs.readFile(path.join(ROOT, "site", "index.html"), "utf8");
+    const fixturesRaw = await fs.readFile(
+      path.join(ROOT, "video", "src", "generated", "fixtures.json"),
+      "utf8",
+    );
+    const fixtures = JSON.parse(fixturesRaw) as {
+      buyer: {
+        scoredCandidates: Array<{
+          username: string;
+          totalScore: number;
+          metrics: { priceUsd: number; deliveryDays: number };
+        }>;
+      };
+      seller: {
+        handle: string;
+        query: string;
+        topFiveOrder: string[];
+        benchmarks: {
+          tiers: Array<{
+            tier: string;
+            priceUsd: { p25: number; median: number; p75: number };
+            sellerPosition: { sellerPriceUsd: number; percentileRank: number };
+          }>;
+        };
+        snapshotDiff: { reviewCountDelta: number };
+      };
+    };
+
+    // Strict CSP compliance: zero inline style="" attributes anywhere in index.html
+    expect(html).not.toMatch(/\sstyle="/i);
+
+    // Walkthrough containers & navigation anchor
+    expect(html).toContain('href="#sample-outputs"');
+    expect(html).toContain('id="sample-outputs"');
+    expect(html).toContain('id="buyer-report-walkthrough"');
+    expect(html).toContain('id="seller-report-walkthrough"');
+
+    const sampleSection = html.slice(
+      html.indexOf('id="sample-outputs"'),
+      html.indexOf('id="setup"'),
+    );
+    expect(sampleSection.length).toBeGreaterThan(500);
+
+    // Buyer walkthrough matches fixtures.json 1:1
+    for (const candidate of fixtures.buyer.scoredCandidates) {
+      expect(sampleSection).toContain(`@${candidate.username}`);
+      expect(sampleSection).toContain(String(candidate.totalScore));
+      expect(sampleSection).toContain(`$${candidate.metrics.priceUsd}`);
+      expect(sampleSection).toContain(`${candidate.metrics.deliveryDays}d`);
+      // Synthetic handles must not be rendered as clickable live fiverr.com anchors
+      expect(sampleSection).not.toContain(`href="https://www.fiverr.com/${candidate.username}"`);
+    }
+    expect(sampleSection).toContain("stripe-checkout-v1");
+
+    // Seller walkthrough matches fixtures.json 1:1
+    expect(sampleSection).toContain(`@${fixtures.seller.handle}`);
+    expect(sampleSection).toContain(fixtures.seller.query);
+    for (const handle of fixtures.seller.topFiveOrder) {
+      expect(sampleSection).toContain(`@${handle}`);
+      expect(sampleSection).not.toContain(`href="https://www.fiverr.com/${handle}"`);
+    }
+    for (const tier of fixtures.seller.benchmarks.tiers) {
+      expect(sampleSection).toContain(`$${tier.priceUsd.p25}`);
+      expect(sampleSection).toContain(`$${tier.priceUsd.median}`);
+      expect(sampleSection).toContain(`$${tier.priceUsd.p75}`);
+      expect(sampleSection).toContain(`${tier.sellerPosition.percentileRank}th`);
+    }
+    expect(sampleSection).toContain(`+${fixtures.seller.snapshotDiff.reviewCountDelta}`);
+    expect(sampleSection).toContain("@legacy_perf");
+
+    // Zero third-party buyer PII
+    expect(html).not.toContain("reviewer_username");
   });
 });

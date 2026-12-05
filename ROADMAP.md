@@ -33,7 +33,7 @@ flowchart LR
 | [#16](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/issues/16) | **`P0`** | `M` | Buyer & Seller | ✅ Launch static GitHub Pages site (`abulhasanlakhani.github.io/gigcraft-for-fiverr`) with dedicated Buyer vs. Seller tracks & automated GitHub Actions deploy |
 | [#17](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/issues/17) | **`P1`** | `S` | Buyer & Seller | ✅ Add 100% browser-local **Interactive Setup & Prompt Builder** across Claude, Copilot, Antigravity, Codex, and Cursor |
 | [#42](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/issues/42) | **`P1`** | `L` | Buyer & Seller | ✅ Produce 3 animated explainer & demo videos (Hero + Buyer + Seller) with neural voiceover, SFX & synced WebVTT captions |
-| [#18](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/issues/18) | **`P2`** | `S` | Growth | Add synthetic visual report walkthroughs, OpenGraph social preview card, `sitemap.xml`, and `llms.txt` |
+| [#18](https://github.com/abulhasanlakhani/gigcraft-for-fiverr/issues/18) | **`P2`** | `S` | Growth | ✅ Add synthetic visual report walkthroughs, OpenGraph social preview card, `sitemap.xml`, and `llms.txt` |
 
 ---
 
