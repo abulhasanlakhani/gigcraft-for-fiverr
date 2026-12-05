@@ -175,6 +175,13 @@ describe("GitHub Pages static site, Interactive Builder & Explainer Videos (Issu
       expect(html).toContain(`./media/${slug}-poster.webp`);
       expect(html).toContain(`./media/${slug}.vtt`);
 
+      // MP4 (+faststart, universal D3D11/VideoToolbox hardware decode) must precede WebM
+      // because HTML5 <video> does not fall back across <source> elements on MEDIA_ERR_DECODE.
+      const mp4Idx = html.indexOf(`./media/${slug}.mp4`);
+      const webmIdx = html.indexOf(`./media/${slug}.webm`);
+      expect(mp4Idx).toBeGreaterThan(0);
+      expect(mp4Idx).toBeLessThan(webmIdx);
+
       const vttPath = path.join(ROOT, "site", "media", `${slug}.vtt`);
       const vttRaw = await fs.readFile(vttPath, "utf8");
       expect(vttRaw.startsWith("WEBVTT\n")).toBe(true);
@@ -263,5 +270,15 @@ describe("GitHub Pages static site, Interactive Builder & Explainer Videos (Issu
     expect(pagesYml).toContain("manifest.json");
     expect(releaseYml).toContain("!startsWith(github.ref_name, 'site-media-')");
     expect(registryYml).toContain("!startsWith(github.ref_name, 'site-media-')");
+
+    // Verify video mastering pipeline enforces BT.709 limited-range (tv) yuv420p + WebM cues_to_front
+    // so Windows D3D11 hardware decoders never hit D3DStatus::6 on full-range BT470BG bitstreams.
+    const renderScript = await fs.readFile(
+      path.join(ROOT, "video/scripts/render-and-master.ts"),
+      "utf8",
+    );
+    expect(renderScript).toContain("out_color_matrix=bt709:out_range=tv");
+    expect(renderScript).toContain("-color_range");
+    expect(renderScript).toContain("-cues_to_front");
   });
 });
