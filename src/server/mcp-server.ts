@@ -25,7 +25,7 @@ import type { StorageAdapter } from "../storage/adapter.js";
 import { JsonStorageAdapter } from "../storage/json-store.js";
 
 export const SERVER_NAME = "gigcraft-for-fiverr";
-export const SERVER_VERSION = "0.2.0";
+export const SERVER_VERSION = "0.2.1";
 
 export interface CompanionServerDependencies {
   storage?: StorageAdapter;

@@ -1,6 +1,6 @@
 {
   "name": "gigcraft-for-fiverr",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "mcpName": "io.github.abulhasanlakhani/gigcraft-for-fiverr",
   "description": "Unofficial cross-harness Agent Skills, plugin manifests, and thin companion MCP server built to pair with Fiverr's official MCP server across Claude, GitHub Copilot, Antigravity, and Codex.",
   "type": "module",
