@@ -9,6 +9,7 @@
     "fixtures": "tsx scripts/generate-fixtures.ts",
     "audio": "tsx scripts/generate-audio.ts",
     "render": "tsx scripts/render-and-master.ts",
+    "og-card": "tsx scripts/render-og-card.ts",
     "build:all": "npm run fixtures && npm run audio && npm run render",
     "typecheck": "tsc --noEmit"
   },
