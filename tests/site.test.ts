@@ -13,7 +13,7 @@ function parseVttTimeMs(ts: string): number {
   return Number(m[1]) * 3_600_000 + Number(m[2]) * 60_000 + Number(m[3]) * 1000 + Number(m[4]);
 }
 
-describe("GitHub Pages static site, Interactive Builder, Explainer Videos & SEO (Issues #16, #17, #42 & #18)", () => {
+describe("GitHub Pages static site, Interactive Builder, Explainer Videos, SEO & Mobile UX (Issues #16, #17, #42, #18 & #49)", () => {
   it("ships required static assets, Pages workflow, and keeps npm/Docker lean", async () => {
     const requiredSiteFiles = [
       "site/index.html",
@@ -439,5 +439,51 @@ describe("GitHub Pages static site, Interactive Builder, Explainer Videos & SEO 
 
     // Zero third-party buyer PII
     expect(html).not.toContain("reviewer_username");
+  });
+
+  it("prevents mobile horizontal overflow on Sample Report cards and provides an accessible compact mobile nav (Issue #49)", async () => {
+    const html = await fs.readFile(path.join(ROOT, "site", "index.html"), "utf8");
+    const css = await fs.readFile(path.join(ROOT, "site", "styles.css"), "utf8");
+    const appJs = await fs.readFile(path.join(ROOT, "site", "app.js"), "utf8");
+
+    // Accessible mobile navigation toggle wired to #primary-nav
+    expect(html).toContain('id="nav-toggle"');
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain('aria-controls="primary-nav"');
+    expect(html).toContain('id="primary-nav"');
+
+    // Progressive enhancement & keyboard/outside-click handling in app.js
+    expect(appJs).toContain('classList.add("has-js")');
+    expect(appJs).toContain("initMobileNav");
+    expect(appJs).toContain("aria-expanded");
+    expect(appJs).toContain('"Escape"');
+
+    // Every CSS Grid track must use minmax(0, 1fr) rather than bare 1fr (which implies min-width: auto)
+    expect(css).not.toMatch(/grid-template-columns\s*:\s*1fr\s*;/);
+    expect(css).toMatch(/\.reports-stack\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s);
+
+    // Card containers must enforce min-width: 0 so inner tables/<pre> never widen the page
+    for (const selector of [
+      ".report-card",
+      ".track-card",
+      ".arch-card",
+      ".builder-card",
+      ".trust-card",
+      ".code-panel",
+      ".tools-table-wrap",
+    ]) {
+      const escaped = selector.replace(".", "\\.");
+      expect(css).toMatch(new RegExp(`${escaped}\\s*\\{[^}]*min-width:\\s*0`, "s"));
+    }
+
+    // Sticky header anchor jump offset
+    expect(css).toContain("scroll-margin-top:");
+
+    // Every <td> across Buyer Sample, Seller Sample, and Companion Tools tables must carry data-label
+    const allTds = [...html.matchAll(/<td\b([^>]*)>/g)];
+    expect(allTds.length).toBeGreaterThanOrEqual(57);
+    for (const match of allTds) {
+      expect(match[1]).toMatch(/\bdata-label="[^"]+"/);
+    }
   });
 });

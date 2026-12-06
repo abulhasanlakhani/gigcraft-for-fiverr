@@ -51,7 +51,22 @@
           <span>gigcraft-for-fiverr</span>
           <span class="brand-tag">v0.2.1 · MIT</span>
         </a>
-        <nav class="site-nav" aria-label="Primary">
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-bars" aria-hidden="true">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+          </span>
+          <span class="nav-toggle-text">Menu</span>
+        </button>
+        <nav class="site-nav" id="primary-nav" aria-label="Primary">
           <a href="#who-its-for">Buyers &amp; Sellers</a>
           <a href="#architecture">How It Works</a>
           <a href="#sample-outputs">Sample Reports</a>
@@ -351,96 +366,96 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <td>
+                      <td data-label="Rank &amp; Seller">
                         <strong>#1 Alex Lindqvist</strong><br />
                         <code class="handle-code">@alex_nextjs</code>
                       </td>
-                      <td>
+                      <td data-label="Score (0–100)">
                         <div class="score-cell">
                           <span class="score-num">100</span>
                           <span class="score-track" aria-hidden="true"><span class="score-fill w-100"></span></span>
                         </div>
                       </td>
-                      <td><strong>$480</strong> &middot; 5d</td>
-                      <td>5.0 &starf; (184)</td>
-                      <td>Top Rated</td>
-                      <td>
+                      <td data-label="Quote &amp; Delivery"><strong>$480</strong> &middot; 5d</td>
+                      <td data-label="Rating (Reviews)">5.0 &starf; (184)</td>
+                      <td data-label="Level">Top Rated</td>
+                      <td data-label="Checks &amp; Status">
                         <span class="status-pill status-positive">Contacted</span>
                         <span class="cell-note">1h response</span>
                       </td>
                     </tr>
                     <tr>
-                      <td>
+                      <td data-label="Rank &amp; Seller">
                         <strong>#2 Maya Chen</strong><br />
                         <code class="handle-code">@maya_stripe</code>
                       </td>
-                      <td>
+                      <td data-label="Score (0–100)">
                         <div class="score-cell">
                           <span class="score-num">94.16</span>
                           <span class="score-track" aria-hidden="true"><span class="score-fill w-94"></span></span>
                         </div>
                       </td>
-                      <td><strong>$540</strong> &middot; 6d</td>
-                      <td>4.9 &starf; (92)</td>
-                      <td>Level 2</td>
-                      <td>
+                      <td data-label="Quote &amp; Delivery"><strong>$540</strong> &middot; 6d</td>
+                      <td data-label="Rating (Reviews)">4.9 &starf; (92)</td>
+                      <td data-label="Level">Level 2</td>
+                      <td data-label="Checks &amp; Status">
                         <span class="status-pill status-info">Shortlisted</span>
                         <span class="cell-note">2h response</span>
                       </td>
                     </tr>
                     <tr>
-                      <td>
+                      <td data-label="Rank &amp; Seller">
                         <strong>#3 Liam O&apos;Connor</strong><br />
                         <code class="handle-code">@liam_fullstack</code>
                       </td>
-                      <td>
+                      <td data-label="Score (0–100)">
                         <div class="score-cell">
                           <span class="score-num">92.27</span>
                           <span class="score-track" aria-hidden="true"><span class="score-fill w-92"></span></span>
                         </div>
                       </td>
-                      <td><strong>$420</strong> &middot; 7d</td>
-                      <td>4.8 &starf; (47)</td>
-                      <td>Level 2</td>
-                      <td>
+                      <td data-label="Quote &amp; Delivery"><strong>$420</strong> &middot; 7d</td>
+                      <td data-label="Rating (Reviews)">4.8 &starf; (47)</td>
+                      <td data-label="Level">Level 2</td>
+                      <td data-label="Checks &amp; Status">
                         <span class="status-pill status-info">Shortlisted</span>
                         <span class="cell-note">3h response</span>
                       </td>
                     </tr>
                     <tr>
-                      <td>
+                      <td data-label="Rank &amp; Seller">
                         <strong>#4 Priya Nair</strong><br />
                         <code class="handle-code">@priya_saas</code>
                       </td>
-                      <td>
+                      <td data-label="Score (0–100)">
                         <div class="score-cell">
                           <span class="score-num">89.28</span>
                           <span class="score-track" aria-hidden="true"><span class="score-fill w-89"></span></span>
                         </div>
                       </td>
-                      <td><strong>$590</strong> &middot; 6d</td>
-                      <td>4.9 &starf; (64)</td>
-                      <td>Level 2</td>
-                      <td>
+                      <td data-label="Quote &amp; Delivery"><strong>$590</strong> &middot; 6d</td>
+                      <td data-label="Rating (Reviews)">4.9 &starf; (64)</td>
+                      <td data-label="Level">Level 2</td>
+                      <td data-label="Checks &amp; Status">
                         <span class="status-pill status-warn">Sanitized</span>
                         <span class="cell-note">Prompt-injection note stripped</span>
                       </td>
                     </tr>
                     <tr class="row-flagged">
-                      <td>
+                      <td data-label="Rank &amp; Seller">
                         <strong>#5 Devon Brooks</strong><br />
                         <code class="handle-code">@devon_rapid</code>
                       </td>
-                      <td>
+                      <td data-label="Score (0–100)">
                         <div class="score-cell">
                           <span class="score-num score-num-low">42.95</span>
                           <span class="score-track" aria-hidden="true"><span class="score-fill score-fill-low w-43"></span></span>
                         </div>
                       </td>
-                      <td><strong>$780</strong> &middot; 12d</td>
-                      <td>4.4 &starf; (19)</td>
-                      <td>Level 1</td>
-                      <td>
+                      <td data-label="Quote &amp; Delivery"><strong>$780</strong> &middot; 12d</td>
+                      <td data-label="Rating (Reviews)">4.4 &starf; (19)</td>
+                      <td data-label="Level">Level 1</td>
+                      <td data-label="Checks &amp; Status">
                         <span class="status-pill status-flag">4 Red Flags</span>
                         <span class="cell-note">Over $600 &middot; &gt;7d &middot; low rating</span>
                       </td>
@@ -507,46 +522,46 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <td>
+                      <td data-label="Package Tier">
                         <strong>Basic</strong>
                         <span class="cell-note">4d median delivery</span>
                       </td>
-                      <td>$160</td>
-                      <td>$190</td>
-                      <td><strong>$195</strong></td>
-                      <td>$240</td>
-                      <td>$270</td>
-                      <td>
+                      <td data-label="Min">$160</td>
+                      <td data-label="p25">$190</td>
+                      <td data-label="Market Median"><strong>$195</strong></td>
+                      <td data-label="p75">$240</td>
+                      <td data-label="p90">$270</td>
+                      <td data-label="Your Price &amp; Positioning">
                         <strong>$195</strong> &middot; 60th pct
                         <span class="status-pill status-positive">Value Band</span>
                       </td>
                     </tr>
                     <tr>
-                      <td>
+                      <td data-label="Package Tier">
                         <strong>Standard</strong>
                         <span class="cell-note">6d median delivery</span>
                       </td>
-                      <td>$320</td>
-                      <td>$390</td>
-                      <td><strong>$420</strong></td>
-                      <td>$490</td>
-                      <td>$544</td>
-                      <td>
+                      <td data-label="Min">$320</td>
+                      <td data-label="p25">$390</td>
+                      <td data-label="Market Median"><strong>$420</strong></td>
+                      <td data-label="p75">$490</td>
+                      <td data-label="p90">$544</td>
+                      <td data-label="Your Price &amp; Positioning">
                         <strong>$390</strong> (-$30 vs med) &middot; 40th pct
                         <span class="status-pill status-positive">Value Band</span>
                       </td>
                     </tr>
                     <tr>
-                      <td>
+                      <td data-label="Package Tier">
                         <strong>Premium</strong>
                         <span class="cell-note">9d median delivery</span>
                       </td>
-                      <td>$620</td>
-                      <td>$740</td>
-                      <td><strong>$790</strong></td>
-                      <td>$920</td>
-                      <td>$1,058</td>
-                      <td>
+                      <td data-label="Min">$620</td>
+                      <td data-label="p25">$740</td>
+                      <td data-label="Market Median"><strong>$790</strong></td>
+                      <td data-label="p75">$920</td>
+                      <td data-label="p90">$1,058</td>
+                      <td data-label="Your Price &amp; Positioning">
                         <strong>$790</strong> &middot; 60th pct
                         <span class="status-pill status-positive">Value Band</span>
                       </td>
@@ -748,34 +763,34 @@ npx -y gigcraft-for-fiverr setup --harness claude --scope workspace --with-skill
               </thead>
               <tbody>
                 <tr>
-                  <td><code>score_candidates</code></td>
-                  <td>Read-only</td>
-                  <td>Deterministic 0–100 weighted scoring across rating, review volume, budget fit, delivery fit, seller level, and response time with transparent red flags.</td>
+                  <td data-label="Tool"><code>score_candidates</code></td>
+                  <td data-label="Mode">Read-only</td>
+                  <td data-label="What It Solves">Deterministic 0–100 weighted scoring across rating, review volume, budget fit, delivery fit, seller level, and response time with transparent red flags.</td>
                 </tr>
                 <tr>
-                  <td><code>manage_shortlist</code></td>
-                  <td>Local state</td>
-                  <td>Persist, list, update, or remove shortlisted candidates (<code>shortlisted</code>, <code>contacted</code>, <code>hired</code>, <code>rejected</code>) across sessions.</td>
+                  <td data-label="Tool"><code>manage_shortlist</code></td>
+                  <td data-label="Mode">Local state</td>
+                  <td data-label="What It Solves">Persist, list, update, or remove shortlisted candidates (<code>shortlisted</code>, <code>contacted</code>, <code>hired</code>, <code>rejected</code>) across sessions.</td>
                 </tr>
                 <tr>
-                  <td><code>analyze_pricing_benchmarks</code></td>
-                  <td>Read-only</td>
-                  <td>Computes <code>min</code>, <code>p25</code>, <code>median</code>, <code>mean</code>, <code>p75</code>, <code>p90</code>, and <code>max</code> across Basic, Standard, Premium, and Single tiers plus seller percentile positioning.</td>
+                  <td data-label="Tool"><code>analyze_pricing_benchmarks</code></td>
+                  <td data-label="Mode">Read-only</td>
+                  <td data-label="What It Solves">Computes <code>min</code>, <code>p25</code>, <code>median</code>, <code>mean</code>, <code>p75</code>, <code>p90</code>, and <code>max</code> across Basic, Standard, Premium, and Single tiers plus seller percentile positioning.</td>
                 </tr>
                 <tr>
-                  <td><code>record_audit_snapshot</code></td>
-                  <td>Local state</td>
-                  <td>Appends a timestamped seller AI-visibility snapshot (top-5 appearance, rank, tier prices, and competitor usernames) for a buyer query.</td>
+                  <td data-label="Tool"><code>record_audit_snapshot</code></td>
+                  <td data-label="Mode">Local state</td>
+                  <td data-label="What It Solves">Appends a timestamped seller AI-visibility snapshot (top-5 appearance, rank, tier prices, and competitor usernames) for a buyer query.</td>
                 </tr>
                 <tr>
-                  <td><code>diff_audit_snapshots</code></td>
-                  <td>Read-only</td>
-                  <td>Compares two saved snapshots to measure visibility gain/loss, rank movement, review growth, tier price deltas, and competitor turnover.</td>
+                  <td data-label="Tool"><code>diff_audit_snapshots</code></td>
+                  <td data-label="Mode">Read-only</td>
+                  <td data-label="What It Solves">Compares two saved snapshots to measure visibility gain/loss, rank movement, review growth, tier price deltas, and competitor turnover.</td>
                 </tr>
                 <tr>
-                  <td><code>export_report</code></td>
-                  <td>Read-only</td>
-                  <td>Renders spreadsheet-formula-safe RFC-4180 CSV or GitHub-flavored Markdown reports directly as tool output without writing arbitrary workspace files.</td>
+                  <td data-label="Tool"><code>export_report</code></td>
+                  <td data-label="Mode">Read-only</td>
+                  <td data-label="What It Solves">Renders spreadsheet-formula-safe RFC-4180 CSV or GitHub-flavored Markdown reports directly as tool output without writing arbitrary workspace files.</td>
                 </tr>
               </tbody>
             </table>
