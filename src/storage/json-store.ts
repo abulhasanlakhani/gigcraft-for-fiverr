@@ -3,11 +3,12 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { resolveStoreFilePath } from "../config/paths.js";
 import {
-  StoreDataSchema,
+  isSafeObjectKey,
   type SellerAuditSnapshot,
   type ShortlistEntry,
   type ShortlistStatus,
   type StoreData,
+  StoreDataSchema,
 } from "../domain/types.js";
 import type { StorageAdapter } from "./adapter.js";
 
@@ -19,9 +20,33 @@ function emptyStore(): StoreData {
   };
 }
 
+function assertSafeProjectId(projectId: string): string {
+  const normalized = projectId.trim();
+  if (
+    !normalized ||
+    normalized === "__proto__" ||
+    normalized === "constructor" ||
+    normalized === "prototype" ||
+    !isSafeObjectKey(normalized)
+  ) {
+    throw new Error(`Invalid projectId '${projectId}': reserved object property name.`);
+  }
+  return normalized;
+}
+
+function toShortlistsMap(record: Record<string, ShortlistEntry[]>): Map<string, ShortlistEntry[]> {
+  const map = new Map<string, ShortlistEntry[]>();
+  for (const [key, entries] of Object.entries(record)) {
+    if (isSafeObjectKey(key)) {
+      map.set(key, entries);
+    }
+  }
+  return map;
+}
+
 /**
- * Zero-native-dependency JSON StorageAdapter with atomic write-and-rename
- * and serialized in-process mutation queue.
+ * Zero-native-dependency JSON StorageAdapter with atomic write-and-rename,
+ * prototype-pollution-safe Map indexing, and serialized in-process mutation queue.
  */
 export class JsonStorageAdapter implements StorageAdapter {
   private readonly filePath: string;
@@ -77,7 +102,8 @@ export class JsonStorageAdapter implements StorageAdapter {
 
   public async listShortlistProjects(): Promise<Array<{ projectId: string; count: number }>> {
     const store = await this.readStore();
-    return Object.entries(store.shortlists)
+    const shortlists = toShortlistsMap(store.shortlists);
+    return Array.from(shortlists.entries())
       .map(([projectId, items]) => ({ projectId, count: items.length }))
       .sort((a, b) => a.projectId.localeCompare(b.projectId));
   }
@@ -86,8 +112,10 @@ export class JsonStorageAdapter implements StorageAdapter {
     projectId: string,
     status?: ShortlistStatus,
   ): Promise<ShortlistEntry[]> {
+    const safeProjectId = assertSafeProjectId(projectId);
     const store = await this.readStore();
-    const entries = store.shortlists[projectId] ?? [];
+    const shortlists = toShortlistsMap(store.shortlists);
+    const entries = shortlists.get(safeProjectId) ?? [];
     const filtered = status ? entries.filter((e) => e.status === status) : entries;
     return [...filtered].sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
   }
@@ -95,40 +123,47 @@ export class JsonStorageAdapter implements StorageAdapter {
   public async upsertShortlistEntry(
     entry: Omit<ShortlistEntry, "createdAt" | "updatedAt">,
   ): Promise<ShortlistEntry> {
+    const safeProjectId = assertSafeProjectId(entry.projectId);
     return this.withMutationLock((store) => {
       const now = new Date().toISOString();
-      const list = store.shortlists[entry.projectId] ?? [];
-      const idx = list.findIndex(
-        (item) => item.username.toLowerCase() === entry.username.toLowerCase(),
-      );
+      const shortlists = toShortlistsMap(store.shortlists);
+      const existingList = shortlists.get(safeProjectId) ?? [];
+      const targetUsername = entry.username.toLowerCase();
+      const idx = existingList.findIndex((item) => item.username.toLowerCase() === targetUsername);
 
       let saved: ShortlistEntry;
+      let nextList: ShortlistEntry[];
       if (idx >= 0) {
-        const existing = list[idx]!;
+        const existing = existingList[idx]!;
         saved = {
           ...existing,
           ...entry,
+          projectId: safeProjectId,
           createdAt: existing.createdAt,
           updatedAt: now,
         };
-        list[idx] = saved;
+        nextList = existingList.map((item, i) => (i === idx ? saved : item));
       } else {
         saved = {
           ...entry,
+          projectId: safeProjectId,
           createdAt: now,
           updatedAt: now,
         };
-        list.push(saved);
+        nextList = [...existingList, saved];
       }
 
-      store.shortlists[entry.projectId] = list;
+      shortlists.set(safeProjectId, nextList);
+      store.shortlists = Object.fromEntries(shortlists);
       return saved;
     });
   }
 
   public async removeShortlistEntry(projectId: string, username: string): Promise<boolean> {
+    const safeProjectId = assertSafeProjectId(projectId);
     return this.withMutationLock((store) => {
-      const list = store.shortlists[projectId];
+      const shortlists = toShortlistsMap(store.shortlists);
+      const list = shortlists.get(safeProjectId);
       if (!list) return false;
       const before = list.length;
       const remaining = list.filter(
@@ -136,17 +171,16 @@ export class JsonStorageAdapter implements StorageAdapter {
       );
       if (remaining.length === before) return false;
       if (remaining.length === 0) {
-        delete store.shortlists[projectId];
+        shortlists.delete(safeProjectId);
       } else {
-        store.shortlists[projectId] = remaining;
+        shortlists.set(safeProjectId, remaining);
       }
+      store.shortlists = Object.fromEntries(shortlists);
       return true;
     });
   }
 
-  public async saveAuditSnapshot(
-    snapshot: SellerAuditSnapshot,
-  ): Promise<SellerAuditSnapshot> {
+  public async saveAuditSnapshot(snapshot: SellerAuditSnapshot): Promise<SellerAuditSnapshot> {
     return this.withMutationLock((store) => {
       store.auditSnapshots.push(snapshot);
       return snapshot;
@@ -166,10 +200,7 @@ export class JsonStorageAdapter implements StorageAdapter {
         ) {
           return false;
         }
-        if (
-          filter?.query &&
-          s.query.toLowerCase() !== filter.query.toLowerCase()
-        ) {
+        if (filter?.query && s.query.toLowerCase() !== filter.query.toLowerCase()) {
           return false;
         }
         return true;

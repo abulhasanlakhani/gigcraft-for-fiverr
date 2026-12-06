@@ -13,13 +13,23 @@ export const SellerLevelSchema = z.enum([
 ]);
 export type SellerLevel = z.infer<typeof SellerLevelSchema>;
 
-export const ShortlistStatusSchema = z.enum([
-  "shortlisted",
-  "contacted",
-  "hired",
-  "rejected",
-]);
+export const ShortlistStatusSchema = z.enum(["shortlisted", "contacted", "hired", "rejected"]);
 export type ShortlistStatus = z.infer<typeof ShortlistStatusSchema>;
+
+const RESERVED_OBJECT_KEYS: ReadonlySet<string> = new Set([
+  "__proto__",
+  "constructor",
+  "prototype",
+]);
+
+export function isSafeObjectKey(key: string): boolean {
+  const trimmed = key.trim();
+  return trimmed.length > 0 && !RESERVED_OBJECT_KEYS.has(trimmed.toLowerCase());
+}
+
+export const SafeProjectIdSchema = z.string().trim().min(1).max(80).refine(isSafeObjectKey, {
+  message: "Invalid projectId: reserved object property name is not allowed.",
+});
 
 export const CandidateInputSchema = z.object({
   username: z.string().min(1).max(64),
@@ -89,7 +99,7 @@ export interface ScoredCandidate {
 }
 
 export const ShortlistEntrySchema = z.object({
-  projectId: z.string().min(1).max(80),
+  projectId: SafeProjectIdSchema,
   username: z.string().min(1).max(64),
   displayName: z.string().max(120).optional(),
   url: z.string().url().optional(),
@@ -143,7 +153,7 @@ export type SellerAuditSnapshot = z.infer<typeof SellerAuditSnapshotSchema>;
 
 export const StoreDataSchema = z.object({
   schemaVersion: z.literal(1).default(1),
-  shortlists: z.record(z.string(), z.array(ShortlistEntrySchema)).default({}),
+  shortlists: z.record(SafeProjectIdSchema, z.array(ShortlistEntrySchema)).default({}),
   auditSnapshots: z.array(SellerAuditSnapshotSchema).default([]),
 });
 export type StoreData = z.infer<typeof StoreDataSchema>;
