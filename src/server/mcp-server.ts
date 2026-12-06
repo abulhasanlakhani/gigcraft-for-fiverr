@@ -1,24 +1,19 @@
 import crypto from "node:crypto";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import {
-  createDefaultAffiliateAdapter,
-  type AffiliateAdapter,
-} from "../affiliates/adapter.js";
+import { type AffiliateAdapter, createDefaultAffiliateAdapter } from "../affiliates/adapter.js";
 import { analyzePricingBenchmarks } from "../domain/benchmarks.js";
-import {
-  exportAuditSnapshotsReport,
-  exportShortlistReport,
-} from "../domain/exporter.js";
+import { exportAuditSnapshotsReport, exportShortlistReport } from "../domain/exporter.js";
 import { scoreCandidates } from "../domain/scoring.js";
 import { diffAuditSnapshots } from "../domain/snapshots.js";
 import {
   CandidateInputSchema,
   GigTierPricingSchema,
+  SafeProjectIdSchema,
   ScoringRequirementsSchema,
+  type SellerAuditSnapshot,
   SellerLevelSchema,
   ShortlistStatusSchema,
-  type SellerAuditSnapshot,
 } from "../domain/types.js";
 import { sanitizeFiverrUrl, sanitizeUntrustedText } from "../security/sanitizer.js";
 import type { StorageAdapter } from "../storage/adapter.js";
@@ -55,9 +50,7 @@ function errorToolResult(message: string) {
   };
 }
 
-export function createCompanionMcpServer(
-  deps: CompanionServerDependencies = {},
-): McpServer {
+export function createCompanionMcpServer(deps: CompanionServerDependencies = {}): McpServer {
   const storage = deps.storage ?? new JsonStorageAdapter();
   const affiliateAdapter = deps.affiliateAdapter ?? createDefaultAffiliateAdapter();
 
@@ -129,14 +122,9 @@ export function createCompanionMcpServer(
           .describe(
             "Operation to perform: 'list_projects' (all saved project IDs), 'list' (candidates in a project), 'upsert' (add or update a candidate), or 'remove' (delete a candidate from a project)",
           ),
-        projectId: z
-          .string()
-          .min(1)
-          .max(80)
-          .optional()
-          .describe(
-            "Project slug/identifier (e.g. 'nextjs-landing-redesign'). Required for 'list', 'upsert', and 'remove'.",
-          ),
+        projectId: SafeProjectIdSchema.optional().describe(
+          "Project slug/identifier (e.g. 'nextjs-landing-redesign'). Required for 'list', 'upsert', and 'remove'.",
+        ),
         statusFilter: ShortlistStatusSchema.optional().describe(
           "Optional workflow status filter ('shortlisted', 'contacted', 'hired', or 'rejected') used only when action is 'list'.",
         ),
@@ -578,13 +566,12 @@ export function createCompanionMcpServer(
         format: z
           .enum(["markdown", "csv"])
           .default("markdown")
-          .describe("Output format: 'markdown' (GitHub-flavored table, default) or 'csv' (formula-safe RFC-4180 CSV)"),
-        projectId: z
-          .string()
-          .min(1)
-          .max(80)
-          .optional()
-          .describe("Project slug/identifier. Required when reportType is 'shortlist'."),
+          .describe(
+            "Output format: 'markdown' (GitHub-flavored table, default) or 'csv' (formula-safe RFC-4180 CSV)",
+          ),
+        projectId: SafeProjectIdSchema.optional().describe(
+          "Project slug/identifier. Required when reportType is 'shortlist'.",
+        ),
         statusFilter: ShortlistStatusSchema.optional().describe(
           "Optional shortlist status filter ('shortlisted', 'contacted', 'hired', 'rejected') when reportType is 'shortlist'",
         ),

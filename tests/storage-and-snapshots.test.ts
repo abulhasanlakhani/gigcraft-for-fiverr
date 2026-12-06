@@ -2,11 +2,9 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  exportAuditSnapshotsReport,
-  exportShortlistReport,
-} from "../src/domain/exporter.js";
+import { exportAuditSnapshotsReport, exportShortlistReport } from "../src/domain/exporter.js";
 import { diffAuditSnapshots } from "../src/domain/snapshots.js";
+import { SafeProjectIdSchema } from "../src/domain/types.js";
 import { JsonStorageAdapter } from "../src/storage/json-store.js";
 
 const tempDirs: string[] = [];
@@ -18,9 +16,7 @@ async function makeTempStore(): Promise<JsonStorageAdapter> {
 }
 
 afterEach(async () => {
-  await Promise.all(
-    tempDirs.splice(0).map((dir) => fs.rm(dir, { recursive: true, force: true })),
-  );
+  await Promise.all(tempDirs.splice(0).map((dir) => fs.rm(dir, { recursive: true, force: true })));
 });
 
 describe("storage/json-store & snapshots", () => {
@@ -130,5 +126,30 @@ describe("storage/json-store & snapshots", () => {
     const md = exportAuditSnapshotsReport([snap1, snap2], "markdown");
     expect(md).toContain("#2");
     expect(md).toContain("@my_agency");
+  });
+
+  it("rejects prototype-polluting projectId keys across schema and storage methods", async () => {
+    const store = await makeTempStore();
+
+    for (const badKey of ["__proto__", "constructor", "prototype", " __PROTO__ "]) {
+      expect(SafeProjectIdSchema.safeParse(badKey).success).toBe(false);
+
+      await expect(
+        store.upsertShortlistEntry({
+          projectId: badKey,
+          username: "dev_alpha",
+          status: "shortlisted",
+          tags: [],
+          sanitizationWarnings: [],
+        }),
+      ).rejects.toThrow(/reserved object property name/i);
+
+      await expect(store.getShortlist(badKey)).rejects.toThrow(/reserved object property name/i);
+      await expect(store.removeShortlistEntry(badKey, "dev_alpha")).rejects.toThrow(
+        /reserved object property name/i,
+      );
+    }
+
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
   });
 });
