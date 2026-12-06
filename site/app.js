@@ -1,4 +1,6 @@
 (() => {
+  document.documentElement.classList.add("has-js");
+
   const OFFICIAL_FIVERR_MCP_URL = "https://mcp.fiverr.com/mcp";
 
   const STANDARD_JSON_CONFIG = JSON.stringify(
@@ -347,6 +349,55 @@
     }
   }
 
+  function initMobileNav() {
+    const toggleBtn = document.getElementById("nav-toggle");
+    const nav = document.getElementById("primary-nav");
+    if (!toggleBtn || !nav) return;
+
+    const labelEl = toggleBtn.querySelector(".nav-toggle-text");
+
+    function setNavOpen(open) {
+      nav.classList.toggle("is-open", open);
+      toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (labelEl) {
+        labelEl.textContent = open ? "Close" : "Menu";
+      }
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      const nextOpen = toggleBtn.getAttribute("aria-expanded") !== "true";
+      setNavOpen(nextOpen);
+    });
+
+    for (const link of nav.querySelectorAll("a")) {
+      link.addEventListener("click", () => {
+        setNavOpen(false);
+      });
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && toggleBtn.getAttribute("aria-expanded") === "true") {
+        setNavOpen(false);
+        toggleBtn.focus();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (toggleBtn.getAttribute("aria-expanded") !== "true") return;
+      const header = toggleBtn.closest(".site-header");
+      if (header && event.target instanceof Node && !header.contains(event.target)) {
+        setNavOpen(false);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 960 && toggleBtn.getAttribute("aria-expanded") === "true") {
+        setNavOpen(false);
+      }
+    });
+  }
+
+  initMobileNav();
   initBuilder();
   initCopyButtons();
 })();
